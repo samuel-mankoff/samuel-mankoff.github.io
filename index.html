@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Samuel Mankoff | Mechanical & Robotics Engineer</title>
-  <meta name="description" content="Portfolio of Samuel Mankoff - Robotics Engineer at UC Berkeley" />
+  <title>Samuel Mankoff | Robotics Engineer: Controls, Robot Learning & Estimation</title>
+  <meta name="description" content="Portfolio of Samuel Mankoff, robotics engineer working on controls, robot learning and state estimation. UC Berkeley MS." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +201,12 @@
       padding: 30px; position: relative;
     }
     
+    .project-image.ph {
+      display: grid; place-items: center; text-align: center; padding: 16px;
+      color: #fff; font-weight: 600; font-size: 18px; letter-spacing: 0.3px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+    }
+
     .close-btn {
       position: absolute; top: 15px; right: 20px;
       font-size: 24px; cursor: pointer; color: var(--muted);
@@ -224,22 +230,23 @@
         <a href="#experience">Experience</a>
         <a href="pdf/SMankoff_CV.pdf" target="_blank">Resume ↗</a> 
         <a href="https://github.com/samuel-mankoff" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/samuel-mankoff" target="_blank">LinkedIn</a>
       </div>
     </div>
   </div>
 
   <header class="hero">
     <div class="wrap">
-      <h1>Mechanical & Robotics Engineer</h1>
+      <h1>Robotics Engineer</h1>
       <p class="hero-sub">
-        MS Mechanical Engineering at <b>UC Berkeley</b>. <br>
-        Specializing in the intersection of mechanical design, system dynamics, and advanced control for complex autonomous systems</b>.
+        Controls, robot learning and state estimation for robots that have to work outside simulation. <br>
+        Robotics engineer at a stealth-stage startup. <b>UC Berkeley</b> MS, Control of Robotic and Autonomous Systems (2026).
       </p>
       <div class="tag-row">
-        <span class="pill brand">Robotics Software</span>
+        <span class="pill brand">Robot Learning & Sim2Real</span>
         <span class="pill brand">Dynamics & Control</span>
-        <span class="pill brand">Simulation & Analysis</span>
-        <span class="pill brand">Mechanical Design </span>
+        <span class="pill brand">State Estimation</span>
+        <span class="pill brand">Robotics Software</span>
       </div>
     </div>
   </header>
@@ -344,7 +351,7 @@
           </div>
         
           <div class="card">
-            <img src="images/turbine_thumb.png" alt="Wind Turbine" class="project-image">
+            <div class="project-image ph">Wind Turbine Design</div>
             <div class="tag-row">
               <span class="pill accent">SolidWorks</span>
               <span class="pill">FEA</span>
@@ -446,24 +453,24 @@
       <div class="skills-grid">
         
         <div class="skill-category">
-          <h4>Mechanical Design</h4>
+          <h4>Dynamics & Control</h4>
           <ul class="skill-list">
-            <li>SolidWorks / CAD</li>
-            <li>GD&T & DFM</li>
-            <li>Rapid Prototyping</li>
-            <li>Finite Element Analysis</li>
-            <li>Mechatronic Integration</li>
+            <li>Model Predictive Control (MPC / NMPC)</li>
+            <li>Trajectory Optimization</li>
+            <li>LQR, PID & Classical Control</li>
+            <li>Inverse Kinematics & Dynamics</li>
+            <li>System Identification</li>
           </ul>
         </div>
 
         <div class="skill-category">
-          <h4>Dynamics & Control</h4>
+          <h4>Robot Learning & Estimation</h4>
           <ul class="skill-list">
-            <li>Model Predictive Control</li>
-            <li>State Estimation (Kalman)</li>
-            <li>Reinforcement Learning (RL)</li>
-            <li>Trajectory Optimization/Planning</li>
-            <li>PID & Classical Control</li>
+            <li>Reinforcement Learning (PPO)</li>
+            <li>Sim2Real Transfer</li>
+            <li>Imitation Learning Data</li>
+            <li>State Estimation (EKF/UKF)</li>
+            <li>Sensor Fusion</li>
           </ul>
         </div>
 
@@ -472,20 +479,20 @@
           <ul class="skill-list">
             <li>Python & C++</li>
             <li>ROS 2 / Linux</li>
+            <li>PyTorch</li>
             <li>MATLAB / Simulink</li>
             <li>Embedded (ESP32/STM32)</li>
-            <li>Git & Version Control</li>
           </ul>
         </div>
 
         <div class="skill-category">
-          <h4>Simulation</h4>
+          <h4>Simulation & Tools</h4>
           <ul class="skill-list">
-            <li>MuJoCo </li>
+            <li>Isaac Sim</li>
+            <li>MuJoCo</li>
+            <li>Pyomo / IPOPT / CVXPY</li>
             <li>Abaqus (FEA & Subroutines)</li>
-            <li>SolidWorks Simulation</li>
-            <li>RViz (ROS Visualization)</li>
-            <li>Pyomo / Optimization</li>
+            <li>SolidWorks / CAD</li>
           </ul>
         </div>
 
@@ -506,7 +513,41 @@
       </div>
 
       <div class="grid-3">
-        
+
+        <div class="card" onclick="openModal('m-allegro')" style="cursor:pointer;">
+          <div class="project-image ph">Allegro Hand · Sim2Real</div>
+          <div class="tag-row">
+            <span class="pill accent">RL</span>
+            <span class="pill">ROS 2</span>
+            <span class="pill">MuJoCo</span>
+            <span class="pill">Isaac Sim</span>
+          </div>
+          <h3>Sim2Real Dexterous Manipulation (Allegro Hand)</h3>
+          <p>Deployed simulation-trained RL policies on a physical 16-DOF Allegro hand over ROS 2, with a custom multi-finger IK solver and force-closure grasp synthesis.</p>
+        </div>
+
+        <div class="card" onclick="openModal('m-dronerace')" style="cursor:pointer;">
+          <div class="project-image ph">Drone Racing · Slung Payload</div>
+          <div class="tag-row">
+            <span class="pill accent">RL (PPO)</span>
+            <span class="pill">Isaac Sim</span>
+            <span class="pill">Python</span>
+          </div>
+          <h3>Autonomous Drone Racing with Slung Payload</h3>
+          <p>Trained a quadcopter with PPO across 500 parallel Isaac Sim environments to race a track while carrying a swinging payload of 5–25% of vehicle mass.</p>
+        </div>
+
+        <div class="card" onclick="openModal('m-rocket')" style="cursor:pointer;">
+          <div class="project-image ph">Rocket Landing · GNC</div>
+          <div class="tag-row">
+            <span class="pill accent">GNC</span>
+            <span class="pill">MATLAB</span>
+            <span class="pill">Optimal Control</span>
+          </div>
+          <h3>Rocket Landing Control Architecture</h3>
+          <p>Designed a 4-phase landing state machine with differential-flatness inversion, fuel-aware guidance and thrust allocation on a 5-DOF dynamics simulation.</p>
+        </div>
+
         <div class="card" onclick="openModal('m-teleop')" style="cursor:pointer;">
           <img src="images/Quest_ur7e.png" alt="VR Teleop" class="project-image">
           <div class="tag-row">
@@ -617,7 +658,7 @@
           <p>Designed a mechatronic device using ESP32 and IMU sensor fusion to maintain absolute heading.</p>
         </div>
 
-        <div class="card" onclick="openModal('m-turbine')" style="cursor:pointer;"> <img src="images/turbine_thumb.png" alt="Wind Turbine" class="project-image">
+        <div class="card" onclick="openModal('m-turbine')" style="cursor:pointer;"> <div class="project-image ph">Wind Turbine Design</div>
           <div class="tag-row">
             <span class="pill accent">SolidWorks</span>
             <span class="pill">FEA</span>
@@ -638,20 +679,28 @@
       </div>
 
       <div class="grid-2">
+        <div class="card" onclick="openModal('m-current')">
+          <div class="project-image ph">Robot Learning Data Platform</div>
+          <div class="tag-row"><span class="pill">Full-time · 2026–Present</span></div>
+          <h3>Stealth-stage Robotics Startup</h3>
+          <p style="margin-bottom: 10px; color: var(--text);"><b>Robotics Engineer</b></p>
+          <p>Lead the platform that captures human demonstrations for robot learning: a head-mounted camera and data glove, glove firmware, and a visual-inertial odometry pipeline.</p>
+        </div>
+
         <div class="card" onclick="openModal('m-taylor')">
           <img src="images/TaylromadeBall.png" alt="TaylorMade Golf" class="project-image" style="object-fit: contain; background: #fff; padding: 20px;">
           <div class="tag-row"><span class="pill">Internship</span></div>
           <h3>TaylorMade Golf</h3>
           <p style="margin-bottom: 10px; color: var(--text);"><b>R&D Engineering Intern</b></p>
-          <p>Conducted golf ball testing and data analysis to validate performance metrics for next-gen ball designs.</p>
+          <p>Built an automated test fixture and computer vision classifier for R&D ball testing: ~95% pass/fail accuracy and 35% higher test throughput.</p>
         </div>
 
         <div class="card" onclick="openModal('m-fsae')">
           <img src="images/FSAE.png" alt="Formula Electric Car" class="project-image">
           <div class="tag-row"><span class="pill">Competition Team</span></div>
           <h3>Formula Electric (FSAE)</h3>
-          <p style="margin-bottom: 10px; color: var(--text);"><b>Mechanical Design Team</b></p>
-          <p>Designed and manufactured steering, suspension, and testing components for an electric racecar.</p>
+          <p style="margin-bottom: 10px; color: var(--text);"><b>Vehicle Dynamics Engineer · 2023–2025</b></p>
+          <p>Led steering system design, instrumented it with high-resolution sensors, and validated vehicle dynamics models against track telemetry.</p>
         </div>
       </div>
     </div>
@@ -1005,6 +1054,94 @@
         </div>
         <div style="margin-top:20px;">
            <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand">Read Report 📄</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-allegro" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Sim2Real Dexterous Manipulation</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">16-DOF Allegro Hand • MuJoCo • Isaac Sim • ROS 2 • Mar–Apr 2026</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Goal</h4>
+          <p>Take dexterous manipulation policies trained in simulation and make them run safely on a real 16-DOF robotic hand.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li><b>Deployment:</b> Ran simulation-trained RL policies on the physical hand over ROS 2, zeroing encoder offsets to close the sim-to-real gap.</li><li><b>Control:</b> Tuned real-time control loops that turn network outputs into joint commands, with EMA low-pass filtering for smooth tracking by the hardware PD controllers.</li><li><b>Kinematics:</b> Wrote a custom multi-finger inverse kinematics solver in MuJoCo using numerical methods.</li><li><b>Grasping:</b> Formulated gradient-based grasp synthesis in Isaac Sim that satisfies force-closure constraints, comparing L2 and Q-distance metrics.</li></ul>
+        </div>
+        <div class="star-item">
+          <h4>My Role</h4>
+          <p>Built the full stack end to end, from simulation to hardware.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-dronerace" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Autonomous Drone Racing with Slung Payload</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Isaac Sim • PPO • Python • Apr–May 2026</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Goal</h4>
+          <p>Race a quadcopter through a track as fast as possible while it carries a freely swinging slung payload.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li><b>Training:</b> Proximal Policy Optimization across 500 parallel Isaac Sim environments.</li><li><b>Observations:</b> Extended the observation space to 9D so the policy can sense and compensate for the payload (5–25% of baseline mass).</li><li><b>Reward design:</b> Dense rewards with dynamic waypoint planes and linear velocity penalties, favoring fast forward progress over pendulum swing and preventing shortcut exploits.</li></ul>
+        </div>
+        <div class="star-item">
+          <h4>My Role</h4>
+          <p>Worked across every part of the project: environment, observation design, reward shaping and training.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-rocket" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Rocket Landing Control Architecture</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">MATLAB • Differential Flatness • GNC • Apr–May 2026</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Goal</h4>
+          <p>Land a rocket precisely and fuel-efficiently across a wide flight envelope.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li><b>Simulation:</b> Built a 5-DOF dynamics simulation in MATLAB.</li><li><b>Architecture:</b> Designed a hierarchical 4-phase finite state machine that isolates terminal approach dynamics from the nonlinear parts of the flight envelope.</li><li><b>Guidance & control:</b> Used differential-flatness inversion to map desired accelerations directly to actuator commands, with fuel-aware guidance and thrust allocation.</li></ul>
+        </div>
+        <div class="star-item">
+          <h4>My Role</h4>
+          <p>Solo project: dynamics, guidance, control and simulation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-current" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Stealth-stage Robotics Startup</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Robotics Engineer • 2026–Present</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Role</h4>
+          <p>Lead the human demonstration data-collection platform used for robot learning.</p>
+        </div>
+        <div class="star-item">
+          <h4>What I Work On</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li>Head-mounted camera and wearable data glove for capturing human demonstrations.</li><li>Data glove firmware.</li><li>Visual-inertial odometry for the head-mounted camera.</li><li>Calibration, time synchronization and data quality tooling.</li></ul>
         </div>
       </div>
     </div>
