@@ -775,38 +775,31 @@
   <div id="m-mpc" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2 style="margin-bottom: 5px;">Nonlinear MPC for Drones</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Optimal Control • Pyomo • IPOPT • CVXPY • Fall 2025</p>
-      <video src="images/nmpc_landing.mp4" poster="images/nmpc_landing.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">NMPC tracking a moving, sloped platform under gusting wind, stepping through its Climb, Approach, Sync and Land phases.</p>
-
+      <h2>Nonlinear MPC for Drones</h2>
       <div class="star-grid">
         <div class="star-item">
-          <h4>Motivation</h4>
-          <p>Landing delivery drones on moving trucks would remove the need for fixed docking stations, but docking on a moving, sloped platform in wind needs aggressive maneuvering that breaks linear assumptions.</p>
+          <h4>Situation</h4>
+          <p>Landing a drone on a moving delivery truck requires handling tight constraints and non-linear dynamics that PID controllers cannot manage.</p>
         </div>
         <div class="star-item">
-          <h4>Technical Approach</h4>
-          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
-            <li><b>Model:</b> 6-state planar quadcopter (position, pitch and their rates) with front and rear thrust inputs and wind disturbance forces.</li>
-            <li><b>Reference generation:</b> A finite state machine (Climb, Approach, Sync, Land) builds the reference over the horizon, predicting the platform's motion and adjusting for road grade.</li>
-            <li><b>Linear MPC baseline:</b> Hover-linearized model as a QP in CVXPY/OSQP, with an infinite-horizon LQR terminal cost and soft pitch constraints.</li>
-            <li><b>Nonlinear MPC:</b> Full nonlinear dynamics as a CFTOC problem in <b>Pyomo</b>, solved with <b>IPOPT</b>, with hard thrust limits.</li>
-          </ul>
+          <h4>Task</h4>
+          <p>Design a controller capable of autonomous precision docking on a target moving at variable speeds.</p>
         </div>
         <div class="star-item">
-          <h4>Outcomes</h4>
-          <p>Linear MPC tracked well in calm conditions but overshot vertically and saturated its constraints in wind. NMPC used more aggressive maneuvering, relaxing the pitch limit from 25° to 45°, to reject disturbances and converge in both axes, at a higher computational cost.</p>
+          <h4>Action</h4>
+          <p>I formulated a Constrained Finite Time Optimal Control problem using Pyomo and the IPOPT solver. I benchmarked a Nonlinear MPC against a Linear MPC to handle high pitch angles.</p>
         </div>
-        <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
-           <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
-           <a href="https://youtu.be/B-km3JaBA3M" target="_blank" class="pill brand">Watch Presentation ▶</a>
-           <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill brand">View Code (Colab) 💻</a>
+        <div class="star-item">
+          <h4>Result</h4>
+          <p>The NMPC achieved a successful landing with near-zero relative velocity, whereas the Linear MPC failed due to linearization errors at high angles of attack.</p>
+        </div>
+        <div style="margin-top:20px;">
+           <a href="files/MPC_Report.pdf" target="_blank" class="pill brand">Read Full Report 📄</a>
         </div>
       </div>
     </div>
   </div>
-
+  
   <div id="m-cassie" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
@@ -971,27 +964,32 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Nonlinear MPC for Drones</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Optimal Control • Pyomo • IPOPT</p>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Optimal Control • Pyomo • IPOPT • CVXPY • Fall 2025</p>
+      <video src="images/nmpc_landing.mp4" poster="images/nmpc_landing.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">NMPC tracking a moving, sloped platform under gusting wind, stepping through its Climb, Approach, Sync and Land phases.</p>
 
       <div class="star-grid">
         <div class="star-item">
           <h4>Motivation</h4>
-          <p>Autonomous docking on moving targets (e.g., delivery trucks) requires aggressive maneuvering that defies linear assumptions.</p>
+          <p>Landing delivery drones on moving trucks would remove the need for fixed docking stations, but docking on a moving, sloped platform in wind needs aggressive maneuvering that breaks linear assumptions.</p>
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
           <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
-            <li><b>Dynamics:</b> Derived full 12-state nonlinear equations of motion to capture pitch/roll coupling effects(only use 6-state equations of motion for modeling in 2D).</li>
-            <li><b>Optimization:</b> Formulated as a Constrained Finite Time Optimal Control (CFTOC) problem using <b>Pyomo</b> and solved via <b>IPOPT</b>.</li>
-            <li><b>Constraints:</b> Hard-coded actuator saturation limits and safety corridors to prevent crashes during the approach phase.</li>
+            <li><b>Model:</b> 6-state planar quadcopter (position, pitch and their rates) with front and rear thrust inputs and wind disturbance forces.</li>
+            <li><b>Reference generation:</b> A finite state machine (Climb, Approach, Sync, Land) builds the reference over the horizon, predicting the platform's motion and adjusting for road grade.</li>
+            <li><b>Linear MPC baseline:</b> Hover-linearized model as a QP in CVXPY/OSQP, with an infinite-horizon LQR terminal cost and soft pitch constraints.</li>
+            <li><b>Nonlinear MPC:</b> Full nonlinear dynamics as a CFTOC problem in <b>Pyomo</b>, solved with <b>IPOPT</b>, with hard thrust limits.</li>
           </ul>
         </div>
         <div class="star-item">
-          <h4>Key Challenges</h4>
-          <p>Linear MPC failed at pitch angles >15° due to linearization errors. Switching to Nonlinear MPC solved this but required optimizing the solver horizon to run in real-time.</p>
+          <h4>Outcomes</h4>
+          <p>Linear MPC tracked well in calm conditions but overshot vertically and saturated its constraints in wind. NMPC used more aggressive maneuvering, relaxing the pitch limit from 25° to 45°, to reject disturbances and converge in both axes, at a higher computational cost.</p>
         </div>
-        <div style="margin-top:20px;">
+        <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
            <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
+           <a href="https://youtu.be/B-km3JaBA3M" target="_blank" class="pill brand">Watch Presentation ▶</a>
+           <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill brand">View Code (Colab) 💻</a>
         </div>
       </div>
     </div>
