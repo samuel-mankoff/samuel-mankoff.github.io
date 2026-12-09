@@ -530,7 +530,7 @@
         </div>
 
         <div class="card" onclick="openModal('m-dronerace')" style="cursor:pointer;">
-          <div class="project-image ph">Drone Racing · Slung Payload</div>
+          <video src="images/drone_racing.mp4" poster="images/drone_racing.jpg" class="project-image" autoplay muted loop playsinline aria-label="RL policy flying a quadcopter with a slung payload through race gates in Isaac Sim"></video>
           <div class="tag-row">
             <span class="pill accent">RL (PPO)</span>
             <span class="pill">Isaac Sim</span>
@@ -544,14 +544,14 @@
         </div>
 
         <div class="card" onclick="openModal('m-rocket')" style="cursor:pointer;">
-          <div class="project-image ph">Rocket Landing · GNC</div>
+          <img src="images/rocket_landing.gif" alt="Simulated rocket landing on the pad" class="project-image" style="object-fit:contain; background:#fff;">
           <div class="tag-row">
             <span class="pill accent">GNC</span>
             <span class="pill">MATLAB</span>
             <span class="pill">Optimal Control</span>
           </div>
           <h3>Rocket Landing Control Architecture</h3>
-          <p>Designed a 4-phase landing state machine with differential-flatness inversion, fuel-aware guidance and thrust allocation on a 5-DOF dynamics simulation.</p>
+          <p>Designed a 4-phase landing state machine with differential-flatness inversion, fuel-aware guidance and thrust allocation; touches down at 0.3 m/s with 71% fuel remaining.</p>
         </div>
 
         <div class="card" onclick="openModal('m-teleop')" style="cursor:pointer;">
@@ -1101,6 +1101,9 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Autonomous Drone Racing with Slung Payload</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Isaac Sim • PPO • Python • Apr–May 2026</p>
+      <video src="images/drone_racing.mp4" poster="images/drone_racing.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Trained policy flying the race track in Isaac Sim with the swinging slung payload.</p>
+      <div style="margin:0 0 8px;"><a href="https://docs.google.com/presentation/d/1UCuL9ecS5k2_lEiEz-czer08CCw8piVyZF_9kFcOUL8/edit?usp=sharing" target="_blank" class="pill brand">View Slides ↗</a></div>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1124,6 +1127,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Rocket Landing Control Architecture</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">MATLAB • Differential Flatness • GNC • Apr–May 2026</p>
+      <img src="images/rocket_landing.gif" alt="Simulated rocket landing" style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Closed-loop landing in the 5-DOF simulation (about 3× speed): touchdown at 0.3 m/s with 71.1% fuel remaining.</p>
 
       <div class="star-grid">
         <div class="star-item">
