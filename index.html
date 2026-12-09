@@ -309,7 +309,7 @@
             </div>
             
             <h3>Cassie Robot Stabilization</h3>
-            <p>Implemented a feedback controller in MATLAB to stabilize and simulate the Cassie bipedal robot walking dynamics.</p>
+            <p>Built a QP-based balance controller in MATLAB that keeps the Cassie biped standing under an external push, distributing foot contact forces within friction limits.</p>
         
             <div style="margin-top:12px;">
               <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand" style="text-decoration:none;">View Code on GitHub ↗</a>
@@ -610,7 +610,7 @@
             <span class="pill">Feedback Control</span>
           </div>
           <h3>Cassie Robot Stabilization</h3>
-          <p>Implemented a feedback controller in MATLAB to stabilize and simulate the Cassie bipedal robot walking dynamics.</p>
+          <p>Built a QP-based balance controller in MATLAB that keeps the Cassie biped standing under an external push, distributing foot contact forces within friction limits.</p>
           
           <div style="margin-top:12px;">
             <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">View Code on GitHub ↗</a>
@@ -992,7 +992,7 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Cassie Robot Stabilization</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Feedback Control • MATLAB</p>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Whole-Body Control • Quadratic Programming • MATLAB</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1001,11 +1001,11 @@
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>I linearized the robot's dynamics around a fixed operating point (standing height). I designed an <b>LQR (Linear Quadratic Regulator)</b> state-space controller in MATLAB to optimally balance state error against control effort.</p>
+          <p>PD feedback on center-of-mass position and torso orientation sets a desired body wrench. A <b>quadratic program</b> (quadprog) then distributes contact forces across the four foot contact points to produce that wrench, subject to friction-cone and unilateral-contact constraints, with extra cost on foot pitch moments. The forces map to joint torques through the contact Jacobians, on top of a joint-space PD term. The robot is simulated with full rigid-body dynamics (Featherstone spatial-vector algorithms).</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>Stabilized the simulation against external impulse disturbances, allowing the robot to return to a vertical equilibrium automatically.</p>
+          <p>Keeps Cassie standing in simulation while a sustained external force pushes on the torso.</p>
         </div>
         <div style="margin-top:20px;">
            <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand">View Code ↗</a>
