@@ -624,7 +624,7 @@
             <span class="pill">Abaqus</span>
           </div>
           <h3>Constitutive Modeling (VUMAT)</h3>
-          <p>Derived finite-strain thermoelasticity subroutines for high-speed impact simulations.</p>
+          <p>Implemented a finite-strain thermoelastic material model in Abaqus as a custom Fortran VUMAT, verified against analytical solutions.</p>
           
           <div style="margin-top:12px;">
             <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
@@ -1036,11 +1036,11 @@
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>We conducted physical wind tunnel testing on an airfoil using strain gauges to measure lift/drag. I then recreated the setup in <b>Ansys Fluent</b> using the <b>K-Omega SST</b> turbulence model, ensuring mesh convergence at the boundary layer.</p>
+          <p>We tested an airfoil in a wind tunnel, measuring drag and downforce with a calibrated strain gauge and airspeed with pitot tubes, from 0 to 1700 RPM fan speed at 0°, 5° and 10° angles of attack. We then recreated the setup in Ansys Fluent with the k-ω SST turbulence model and a 0.1 mm mesh, and compared the two with propagated measurement uncertainty.</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p><b>Drag:</b> CFD matched physical data within 5%.<br><b>Downforce:</b> CFD deviated by >10%, revealing that K-Omega SST struggles to predict flow separation at high angles of attack.</p>
+          <p><b>Drag:</b> CFD accurately predicted the wind-tunnel drag. <b>Downforce:</b> CFD fell outside the ±10% error band and the strain gauge's uncertainty, so the model needs adjustment before it can be trusted for downforce.</p>
         </div>
         <div style="margin-top:20px;">
            <a href="pdf/ME103.pdf" target="_blank" class="pill brand">View Analysis Slides ↗</a>
@@ -1058,15 +1058,15 @@
       <div class="star-grid">
         <div class="star-item">
           <h4>Motivation</h4>
-          <p>Standard material libraries fail to capture the thermodynamic coupling (heating due to deformation) that occurs during high-speed impact events.</p>
+          <p>Standard material libraries don't capture thermoelastic coupling: how temperature changes and large deformations drive each other in materials like rubber.</p>
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>I derived the finite-strain thermoelastic constitutive equations from first principles. I implemented these in a custom <b>Fortran VUMAT</b> subroutine, using a radial return mapping algorithm to update stress states at each integration point.</p>
+          <p>Implemented a finite-strain isotropic thermoelastic material in Abaqus/Explicit as a custom Fortran VUMAT subroutine: a multiplicative split of the deformation gradient into thermal and elastic parts, Hencky (logarithmic) elastic strain, and thermal effects acting on the volumetric stress. Two temperature modes share one subroutine: a prescribed heating ramp for verification and an adiabatic mode for loaded simulations.</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>The subroutine successfully predicted adiabatic temperature rise during impact, verified against analytical benchmarks.</p>
+          <p>Verified free thermal expansion of an unconstrained cube against the analytical solution, then simulated components under tension and compression, capturing the coupled deformation and temperature change.</p>
         </div>
         <div style="margin-top:20px;">
            <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
