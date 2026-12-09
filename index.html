@@ -295,7 +295,7 @@
             <h3>Nonlinear MPC for Drones</h3>
             <p>Designed a Nonlinear MPC to autonomously dock a quadcopter onto a moving delivery truck.</p>
             <div style="margin-top:12px; display:flex; gap:10px;">
-              <a href="MPC_Final_Project (3).pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
+              <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
               <a href="MPC_Code.ipynb" target="_blank" class="pill accent" style="text-decoration:none; color:var(--bg);">View Code (Colab) 💻</a>
             </div>
           </div>
@@ -325,7 +325,7 @@
             <h3>Constitutive Modeling (VUMAT)</h3>
             <p>Derived finite-strain thermoelasticity subroutines for high-speed impact simulations.</p>
             <div style="margin-top:12px;">
-              <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
+              <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
             </div>
           </div>
         
@@ -580,8 +580,8 @@
             <span class="pill">MuJoCo</span>
             <span class="pill">PyTorch</span>
           </div>
-          <h3>Seismic Stability (Unitree Go1)</h3>
-          <p>Trained RL policies for a quadruped to recover from ground velocity surges. Based on mjlab framework.</p>
+          <h3>Seismic Stability (Unitree G1 Humanoid)</h3>
+          <p>Trained RL policies in mjlab (MuJoCo) that keep a Unitree G1 humanoid standing through earthquake-like disturbances: sudden torso pushes up to ±3 m/s and random foot forces up to ±75 N.</p>
           
           <div style="margin-top:12px; display:flex; gap:10px;">
             <a href="pdf/ME292b.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">View Slides ↗</a>
@@ -598,7 +598,7 @@
           <p>Designed a Nonlinear MPC to autonomously dock a quadcopter onto a moving delivery truck.</p>
           
           <div style="margin-top:12px; display:flex; gap:10px;">
-            <a href="MPC_Final_Project (3).pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
+            <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
             <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill accent" onclick="event.stopPropagation()" style="text-decoration:none; color:var(--bg);">View Code (Colab) 💻</a>
           </div>
         </div>
@@ -627,7 +627,7 @@
           <p>Derived finite-strain thermoelasticity subroutines for high-speed impact simulations.</p>
           
           <div style="margin-top:12px;">
-            <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
+            <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
           </div>
         </div>
 
@@ -775,31 +775,38 @@
   <div id="m-mpc" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>Nonlinear MPC for Drones</h2>
+      <h2 style="margin-bottom: 5px;">Nonlinear MPC for Drones</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Optimal Control • Pyomo • IPOPT • CVXPY • Fall 2025</p>
+      <video src="images/nmpc_landing.mp4" poster="images/nmpc_landing.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">NMPC tracking a moving, sloped platform under gusting wind, stepping through its Climb, Approach, Sync and Land phases.</p>
+
       <div class="star-grid">
         <div class="star-item">
-          <h4>Situation</h4>
-          <p>Landing a drone on a moving delivery truck requires handling tight constraints and non-linear dynamics that PID controllers cannot manage.</p>
+          <h4>Motivation</h4>
+          <p>Landing delivery drones on moving trucks would remove the need for fixed docking stations, but docking on a moving, sloped platform in wind needs aggressive maneuvering that breaks linear assumptions.</p>
         </div>
         <div class="star-item">
-          <h4>Task</h4>
-          <p>Design a controller capable of autonomous precision docking on a target moving at variable speeds.</p>
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>Model:</b> 6-state planar quadcopter (position, pitch and their rates) with front and rear thrust inputs and wind disturbance forces.</li>
+            <li><b>Reference generation:</b> A finite state machine (Climb, Approach, Sync, Land) builds the reference over the horizon, predicting the platform's motion and adjusting for road grade.</li>
+            <li><b>Linear MPC baseline:</b> Hover-linearized model as a QP in CVXPY/OSQP, with an infinite-horizon LQR terminal cost and soft pitch constraints.</li>
+            <li><b>Nonlinear MPC:</b> Full nonlinear dynamics as a CFTOC problem in <b>Pyomo</b>, solved with <b>IPOPT</b>, with hard thrust limits.</li>
+          </ul>
         </div>
         <div class="star-item">
-          <h4>Action</h4>
-          <p>I formulated a Constrained Finite Time Optimal Control problem using Pyomo and the IPOPT solver. I benchmarked a Nonlinear MPC against a Linear MPC to handle high pitch angles.</p>
+          <h4>Outcomes</h4>
+          <p>Linear MPC tracked well in calm conditions but overshot vertically and saturated its constraints in wind. NMPC used more aggressive maneuvering, relaxing the pitch limit from 25° to 45°, to reject disturbances and converge in both axes, at a higher computational cost.</p>
         </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>The NMPC achieved a successful landing with near-zero relative velocity, whereas the Linear MPC failed due to linearization errors at high angles of attack.</p>
-        </div>
-        <div style="margin-top:20px;">
-           <a href="files/MPC_Report.pdf" target="_blank" class="pill brand">Read Full Report 📄</a>
+        <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+           <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
+           <a href="https://youtu.be/B-km3JaBA3M" target="_blank" class="pill brand">Watch Presentation ▶</a>
+           <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill brand">View Code (Colab) 💻</a>
         </div>
       </div>
     </div>
   </div>
-  
+
   <div id="m-cassie" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
@@ -931,25 +938,27 @@
   <div id="m-unitree" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2 style="margin-bottom: 5px;">Seismic Stability (Unitree Go1)</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Reinforcement Learning • MuJoCo</p>
+      <h2 style="margin-bottom: 5px;">Seismic Stability (Unitree G1 Humanoid)</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Reinforcement Learning • MuJoCo (mjlab) • Fall 2025</p>
+      <video src="images/g1_seismic.mp4" poster="images/g1_seismic.jpg" autoplay muted loop playsinline style="width:100%; max-height:420px; object-fit:contain; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Trained G1 policy in simulation, using its arms to counterbalance and stepping to recover.</p>
 
       <div class="star-grid">
         <div class="star-item">
           <h4>Motivation</h4>
-          <p>Legged robots struggle with sudden ground displacements (e.g., earthquakes or slipping). Standard position control fails because it cannot adapt compliance in real-time.</p>
+          <p>Biped robots in homes will have to stay upright in seismically active regions, where the ground can jolt suddenly in any direction.</p>
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
           <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
-            <li><b>Training:</b> Trained a policy using PPO (Proximal Policy Optimization) in MuJoCo (mjlab framework).</li>
-            <li><b>Reward Shaping:</b> Designed a custom reward function that penalized base-height deviation and joint velocity spikes while heavily rewarding continuous foot contact time.</li>
-            <li><b>Domain Randomization:</b> Varied ground friction and impulse magnitude during training to improve sim-to-real robustness.</li>
+            <li><b>Earthquake simulation:</b> Two disturbance modes: instant torso velocity changes (V<sub>x</sub> ±3 m/s, V<sub>y</sub> ±0.5 m/s, every 1–3 s) and frequent random foot forces (up to ±75 N).</li>
+            <li><b>Reward design:</b> Rewards for staying alive, foot contact and nominal posture; penalties on foot slip, knee collapse, base velocity, angular momentum (which encourages arm swing) and action rate.</li>
+            <li><b>Terminations:</b> Falls past 90° tilt, base height below 0.3 m, 6 s episodes.</li>
           </ul>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>The policy successfully recovered from ground velocity surges 3x higher than the baseline controller, maintaining upright stability where other methods capsized.</p>
+          <p>The policy holds its posture, swings its arms to counterbalance and takes recovery steps. In stress tests it resisted most 5 m/s pushes and foot forces up to ±150 N. A knee-height penalty fixed an early policy that dropped to its knees to absorb pushes.</p>
         </div>
         <div style="margin-top:20px;">
            <a href="pdf/ME292b.pdf" target="_blank" class="pill brand">View Slides ↗</a>
@@ -982,7 +991,7 @@
           <p>Linear MPC failed at pitch angles >15° due to linearization errors. Switching to Nonlinear MPC solved this but required optimizing the solver horizon to run in real-time.</p>
         </div>
         <div style="margin-top:20px;">
-           <a href="MPC_Final_Project (3).pdf" target="_blank" class="pill brand">Read Report 📄</a>
+           <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
         </div>
       </div>
     </div>
@@ -1060,7 +1069,7 @@
           <p>The subroutine successfully predicted adiabatic temperature rise during impact, verified against analytical benchmarks.</p>
         </div>
         <div style="margin-top:20px;">
-           <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand">Read Report 📄</a>
+           <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
         </div>
       </div>
     </div>
