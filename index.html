@@ -544,14 +544,14 @@
         </div>
 
         <div class="card" onclick="openModal('m-rocket')" style="cursor:pointer;">
-          <img src="images/rocket_landing.gif" alt="Simulated rocket landing on the pad" class="project-image" style="object-fit:contain; background:#fff;">
+          <video src="images/rocket_montage.mp4" poster="images/rocket_montage.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="Simulated rocket landings from four hard starting conditions"></video>
           <div class="tag-row">
             <span class="pill accent">GNC</span>
             <span class="pill">MATLAB</span>
             <span class="pill">Optimal Control</span>
           </div>
           <h3>Rocket Landing Control Architecture</h3>
-          <p>Designed a 4-phase landing state machine with differential-flatness inversion, fuel-aware guidance and thrust allocation; touches down at 0.3 m/s with 71% fuel remaining.</p>
+          <p>Designed a 4-phase landing state machine with differential-flatness inversion, fuel-aware guidance and thrust allocation; lands from 45° tilt, 120 m offsets and 40 m/s descents with about 70% fuel remaining.</p>
         </div>
 
         <div class="card" onclick="openModal('m-teleop')" style="cursor:pointer;">
@@ -1127,8 +1127,17 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Rocket Landing Control Architecture</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">MATLAB • Differential Flatness • GNC • Apr–May 2026</p>
-      <img src="images/rocket_landing.gif" alt="Simulated rocket landing" style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;">
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Closed-loop landing in the 5-DOF simulation (about 3× speed): touchdown at 0.3 m/s with 71.1% fuel remaining.</p>
+      <video src="images/rocket_montage.mp4" poster="images/rocket_montage.jpg" autoplay muted loop playsinline controls style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">Closed-loop landings in the 5-DOF simulation from four hard starting conditions (sped up). Full fuel, no wind; pad is ±20 m.</p>
+      <table style="width:100%; border-collapse:collapse; font-size:13px; margin:0 0 16px;">
+        <thead><tr style="text-align:left; border-bottom:1px solid var(--border, #ddd);"><th style="padding:4px 6px;">Start</th><th style="padding:4px 6px;">Touchdown speed</th><th style="padding:4px 6px;">Fuel left</th><th style="padding:4px 6px;">Miss distance</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:4px 6px;">120 m offset, 25 m/s drift, 20° tilt</td><td style="padding:4px 6px;">0.77 m/s</td><td style="padding:4px 6px;">66.0%</td><td style="padding:4px 6px;">1.2 m</td></tr>
+          <tr><td style="padding:4px 6px;">45° tilt at 150 m</td><td style="padding:4px 6px;">0.31 m/s</td><td style="padding:4px 6px;">70.7%</td><td style="padding:4px 6px;">1.9 m</td></tr>
+          <tr><td style="padding:4px 6px;">35° tilt, spinning 17°/s, 30 m offset</td><td style="padding:4px 6px;">0.59 m/s</td><td style="padding:4px 6px;">71.7%</td><td style="padding:4px 6px;">3.1 m</td></tr>
+          <tr><td style="padding:4px 6px;">250 m, falling at 40 m/s</td><td style="padding:4px 6px;">0.23 m/s</td><td style="padding:4px 6px;">69.9%</td><td style="padding:4px 6px;">0.0 m</td></tr>
+        </tbody>
+      </table>
 
       <div class="star-grid">
         <div class="star-item">
