@@ -556,7 +556,7 @@
         </div>
 
         <div class="card" onclick="openModal('m-teleop')" style="cursor:pointer;">
-          <img src="images/Quest_ur7e.png" alt="VR Teleop" class="project-image">
+          <video src="images/teleop.mp4" poster="images/teleop.jpg" class="project-image" autoplay muted loop playsinline aria-label="Operator in a Quest 3 driving the UR7e arm"></video>
           <div class="tag-row">
             <span class="pill accent">ROS 2</span>
             <span class="pill">Python</span>
@@ -604,7 +604,7 @@
         </div>
 
         <div class="card" onclick="openModal('m-cassie')" style="cursor:pointer;">
-          <img src="images/cassie.png" alt="Cassie Robot Stabilizing" class="project-image"> 
+          <video src="images/cassie_balance.mp4" poster="images/cassie_balance.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="Cassie balancing under a push in simulation"></video> 
           <div class="tag-row">
             <span class="pill accent">MATLAB</span>
             <span class="pill">Feedback Control</span>
@@ -655,7 +655,7 @@
           <p>Implemented a cascaded PID controller and state estimator in C++ on a microcontroller for obstacle navigation.</p>
         </div>
 
-        <div class="card" onclick="openModal('m-tracker')" style="cursor:pointer;"> <img src="images/Path_tracker.png" alt="Embedded Device" class="project-image">
+        <div class="card" onclick="openModal('m-tracker')" style="cursor:pointer;"> <img src="images/path_tracker.jpg" alt="Path tracker pointing mechanism CAD" class="project-image" style="object-fit:contain; background:#fff;">
           <div class="tag-row">
             <span class="pill accent">Embedded</span>
             <span class="pill">C</span>
@@ -665,7 +665,7 @@
           <p>Designed a mechatronic device using ESP32 and IMU sensor fusion to maintain absolute heading.</p>
         </div>
 
-        <div class="card" onclick="openModal('m-turbine')" style="cursor:pointer;"> <div class="project-image ph">Wind Turbine Design</div>
+        <div class="card" onclick="openModal('m-turbine')" style="cursor:pointer;"> <img src="images/turbine.jpg" alt="Wind turbine rotor CAD" class="project-image" style="object-fit:contain; background:#fff;">
           <div class="tag-row">
             <span class="pill accent">SolidWorks</span>
             <span class="pill">FEA</span>
@@ -903,6 +903,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">VR Teleoperation for LfD</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">ROS 2 • Meta Quest 3 • UR7e</p>
+      <video src="images/teleop.mp4" poster="images/teleop.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">The UR7e arm (background) following the Quest 3 controller in real time.</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -923,6 +925,7 @@
         </div>
         <div style="margin-top:20px;">
            <a href="https://zhenga1.github.io/vr-teleop-robotics/" target="_blank" class="pill brand">View Website ↗</a>
+           <a href="https://github.com/samuel-mankoff/meceng206a-Final-Project" target="_blank" class="pill brand">GitHub Repo 💻</a>
         </div>
       </div>
     </div>
@@ -1000,6 +1003,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Cassie Robot Stabilization</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Whole-Body Control • Quadratic Programming • MATLAB</p>
+      <video src="images/cassie_balance.mp4" poster="images/cassie_balance.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Full rigid-body simulation with a sustained 10 N push on the torso; the robot stays standing for the whole run.</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1208,6 +1213,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Handheld Path-Tracker</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">ESP32 • Sensor Fusion</p>
+      <img src="images/path_tracker.jpg" alt="Path tracker CAD" style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">CAD of the pointing mechanism: two geared DC motors and a bevel-gear stage aim the home arrow.</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1227,6 +1234,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Wind Turbine Design</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">SolidWorks • FEA</p>
+      <img src="images/turbine.jpg" alt="Wind turbine rotor CAD" style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Three-blade rotor and hub.</p>
 
       <div class="star-grid">
         <div class="star-item">
