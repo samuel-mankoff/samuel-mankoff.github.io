@@ -64,3 +64,10 @@ Team for every lab: Samuel Mankoff, Chris Brazda, Aaron Zheng, Allan Sean Ramire
 3. ME292B HW7 3-link HZD walker: optional, needs a re-run to get a visual.
 4. ME132 pendulum swing-up: optional.
 Not worth adding: ME292B Sp26 survey, ME249, ME C162, ME127, ME100.
+
+### ME292B Fall 25 HW7: 3-link biped HZD walking (re-run Dec 11)
+Your HW7 code was re-run unchanged in MATLAB R2026a: fmincon over virtual-constraint coefficients (alpha, beta) plus the initial state, with an IO-linearising finite-time controller, cost = torque² per distance, and constraints on friction (μ=0.75), unilateral contact, speed ≥0.7 m/s and periodicity.
+- fmincon **stopped at its function-evaluation limit** before fully closing the periodicity constraint. The first optimised step is at the target 0.70 m/s (0.45 m). Its starting state isn't quite consistent, so the stance foot slips 0.2 m in step 1.
+- Chaining steps from there, the walker **settles into a periodic gait on its own**: by step 5 the step time is 0.642 s and by step 8 it is 0.639 s. Steps 9–13 are identical to 4 digits: 0.765 m steps, 0.639 s per step, **1.20 m/s**. Stance foot stays planted (slip ~1e-11 m), minimum normal force is about 92 N, and the peak friction use |Fh|/Fv is 0.28 (limit 0.75).
+- That step-to-step convergence is the practical stability evidence. I didn't quote Poincaré eigenvalues: the one I computed was taken at the unconverged initial state, so it isn't meaningful.
+- Media: biped_hzd.mp4 (steps 2–13, 8 s, 720 px), biped_hzd.jpg, and biped_hzd_limit_cycle.png (θ1 vs dθ1, steps converging onto one closed orbit).
