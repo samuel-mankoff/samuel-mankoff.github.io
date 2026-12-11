@@ -627,6 +627,16 @@
           </div>
         </div>
 
+        <div class="card" onclick="openModal('m-biped')" style="cursor:pointer;">
+          <video src="images/biped_hzd.mp4" poster="images/biped_hzd.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="3-link biped walking with an optimized HZD gait"></video>
+          <div class="tag-row">
+            <span class="pill accent">Trajectory Optimization</span>
+            <span class="pill">MATLAB</span>
+          </div>
+          <h3>Biped Walking with HZD</h3>
+          <p>Optimized a periodic walking gait for a 3-link biped with virtual constraints and feedback linearization; it settles into a stable 1.2 m/s gait within about five steps.</p>
+        </div>
+
         <div class="card" onclick="openModal('m-c128')" style="cursor:pointer;">
           <img src="images/c134_pendulum_observer_hw.png" alt="Inverted pendulum angle on hardware: raw, with noise, and observer estimate" class="project-image" style="object-fit:contain; background:#fff;">
           <div class="tag-row">
@@ -1269,6 +1279,36 @@
         <div class="star-item">
           <h4>Magnetic levitation</h4>
           <p>System identification and linearization of a steel ball held under an electromagnet, sensed with an LED and photoresistor, then an analog op-amp lead compensator designed and built as a circuit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-biped" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Biped Walking with Hybrid Zero Dynamics</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Trajectory Optimization • Nonlinear Control • MATLAB (fmincon) • Fall 2025</p>
+      <video src="images/biped_hzd.mp4" poster="images/biped_hzd.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">The optimized gait in simulation: 1.20 m/s with 0.77 m steps.</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Motivation</h4>
+          <p>Underactuated bipeds can't rely on a flat foot for balance, so walking has to come from a gait that is stable step to step. Hybrid zero dynamics (HZD) is a standard way to design one.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>Virtual constraints:</b> Joint trajectories defined as functions of the stance-leg angle, enforced with input-output feedback linearization.</li>
+            <li><b>Gait optimization:</b> fmincon searched the constraint parameters for a periodic gait, with speed, friction and periodicity constraints.</li>
+            <li><b>Hybrid model:</b> Continuous swing dynamics plus an impact map at each foot strike.</li>
+          </ul>
+        </div>
+        <div class="star-item">
+          <h4>Outcomes</h4>
+          <p>The walker converges to one periodic gait (1.20 m/s, 0.639 s per step) within about five steps, and later steps repeat to four digits. The stance foot stays planted, using at most 0.28 of the 0.75 friction limit.</p>
+          <img src="images/biped_hzd_limit_cycle.png" alt="Steps converging to a limit cycle" style="width:100%; border-radius:8px; margin-top:10px; background:#fff;">
         </div>
       </div>
     </div>
