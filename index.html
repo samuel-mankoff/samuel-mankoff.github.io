@@ -556,7 +556,7 @@
         </div>
 
         <div class="card" onclick="openModal('m-teleop')" style="cursor:pointer;">
-          <video src="images/teleop.mp4" poster="images/teleop.jpg" class="project-image" autoplay muted loop playsinline aria-label="Operator in a Quest 3 driving the UR7e arm"></video>
+          <video src="images/teleop_v2.mp4" poster="images/teleop_v2.jpg" class="project-image" autoplay muted loop playsinline aria-label="UR7e arm picking up a green block under VR teleoperation"></video>
           <div class="tag-row">
             <span class="pill accent">ROS 2</span>
             <span class="pill">Python</span>
@@ -603,6 +603,16 @@
           </div>
         </div>
 
+        <div class="card" onclick="openModal('m-me244')" style="cursor:pointer;">
+          <video src="images/me244_drone_swarm.mp4" poster="images/me244_drone_swarm.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="Simulated drone swarm mapping targets among obstacles"></video>
+          <div class="tag-row">
+            <span class="pill accent">Genetic Algorithms</span>
+            <span class="pill">Python</span>
+          </div>
+          <h3>Drone Swarm &amp; Firefighting Digital Twins</h3>
+          <p>Tuned a 15-drone swarm controller with a genetic algorithm: the best design mapped 99 of 100 targets with no drones lost. Also optimized an aerial firefighting drop (80% → 85% on target).</p>
+        </div>
+
         <div class="card" onclick="openModal('m-cassie')" style="cursor:pointer;">
           <img src="images/cassie.png" alt="Cassie robot balancing in simulation" class="project-image"> 
           <div class="tag-row">
@@ -615,6 +625,16 @@
           <div style="margin-top:12px;">
             <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">View Code on GitHub ↗</a>
           </div>
+        </div>
+
+        <div class="card" onclick="openModal('m-c128')" style="cursor:pointer;">
+          <img src="images/c134_pendulum_observer_hw.png" alt="Inverted pendulum angle on hardware: raw, with noise, and observer estimate" class="project-image" style="object-fit:contain; background:#fff;">
+          <div class="tag-row">
+            <span class="pill accent">State Feedback</span>
+            <span class="pill">Hardware</span>
+          </div>
+          <h3>Feedback Control on Real Hardware</h3>
+          <p>Balanced a Quanser inverted pendulum with pole-placement state feedback and a Luenberger observer, and designed an analog lead compensator for magnetic levitation (team of 4).</p>
         </div>
 
         <div class="card" onclick="openModal('m-vumat')" style="cursor:pointer;">
@@ -903,8 +923,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">VR Teleoperation for LfD</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">ROS 2 • Meta Quest 3 • UR7e</p>
-      <video src="images/teleop.mp4" poster="images/teleop.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">The UR7e arm (background) following the Quest 3 controller in real time.</p>
+      <video src="images/teleop_v2.mp4" poster="images/teleop_v2.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">The UR7e arm picking up a block under VR teleoperation (2× speed).</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -955,6 +975,11 @@
         <div class="star-item">
           <h4>Outcomes</h4>
           <p>The policy holds its posture, swings its arms to counterbalance and takes recovery steps. In stress tests it resisted most 5 m/s pushes and foot forces up to ±150 N. A knee-height penalty fixed an early policy that dropped to its knees to absorb pushes.</p>
+        </div>
+                <div class="star-item">
+          <h4>Also in this course: Unitree Go1</h4>
+          <p>A separate project on the Go1 quadruped in simulation, following forward, lateral and yaw velocity commands.</p>
+          <video src="images/go1.mp4" poster="images/go1.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-top:8px; background:#fff;"></video>
         </div>
         <div style="margin-top:20px;">
            <a href="pdf/ME292b.pdf" target="_blank" class="pill brand">View Slides ↗</a>
@@ -1179,6 +1204,71 @@
         <div class="star-item">
           <h4>Role</h4>
           <p>Work across data, perception and robot control for robots that learn skills from human demonstration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-me244" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Drone Swarm &amp; Firefighting Digital Twins</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Genetic Algorithms • Multi-Agent Control • Python • Spring 2026 (solo)</p>
+      <video src="images/me244_drone_swarm.mp4" poster="images/me244_drone_swarm.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Re-simulation of the GA's best swarm design: drones (black) map targets (green) while avoiding obstacles (red).</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Motivation</h4>
+          <p>Digital twins let you tune a multi-drone mission entirely in simulation before risking real hardware. This UC Berkeley course built one for a different drone task in each project.</p>
+        </div>
+        <div class="star-item">
+          <h4>Swarm mapping (main project)</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>Setup:</b> 15 point-mass drones in 3D with 25 obstacles and 100 targets to map.</li>
+            <li><b>Control:</b> A decentralized attract/repel law between drones, obstacles and targets, defined by 15 parameters.</li>
+            <li><b>Optimization:</b> A genetic algorithm tuned the parameters over 100 generations against a cost that weights unmapped targets, mission time and crashed drones.</li>
+            <li><b>Result:</b> The GA cut the cost from 13.5 to 5.9. Its best design mapped 99 of 100 targets with 0 of 15 drones lost, using 52% of the time budget.</li>
+          </ul>
+          <img src="images/me244_drone_swarm_ga_cost.png" alt="GA cost over generations" style="width:100%; border-radius:8px; margin-top:10px; background:#fff;">
+        </div>
+        <div class="star-item">
+          <h4>Aerial firefighting</h4>
+          <p>A digital twin of an aircraft dropping water on a fire with an updraft. A GA over 12 aircraft and nozzle parameters raised the share of droplets landing in the fire zone from 80% (reference design) to 85.4%.</p>
+          <video src="images/me244_aerial_firefighting.mp4" poster="images/me244_aerial_firefighting.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-top:8px; background:#fff;"></video>
+        </div>
+        <div class="star-item">
+          <h4>Other projects in the course</h4>
+          <p>Quadrotor rigid-body flight dynamics with a structural sim of the frame, LiDAR surface scanning with point-cloud reconstruction, and nonlinear system ID for a crop-field digital twin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-c128" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Feedback Control on Real Hardware</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">State Feedback • Observers • Analog Control • MATLAB/Simulink • Spring 2024</p>
+      <img src="images/c134_pendulum_observer_hw.png" alt="Inverted pendulum angle on hardware" style="width:100%; max-height:420px; object-fit:contain; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Pendulum angle on the Quanser hardware: without noise, with added sensor noise, and the observer's estimate under noise.</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Motivation</h4>
+          <p>The UC Berkeley EE C128 / ME C134 labs take controllers from model to real hardware, where friction, noise and unmodeled dynamics matter. Team project with Chris Brazda, Aaron Zheng and Allan Sean Ramirez.</p>
+        </div>
+        <div class="star-item">
+          <h4>Inverted pendulum (final labs)</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>State feedback:</b> Pole placement at −2±10j and −1.6±1.3j to balance the pendulum on a Quanser cart.</li>
+            <li><b>Observer:</b> A Luenberger observer (poles at −10±15j, −12±17j) estimated the full state from only cart position and pendulum angle.</li>
+            <li><b>Result:</b> Under injected noise, the observer tracked and settled better than numerical differentiation.</li>
+          </ul>
+        </div>
+        <div class="star-item">
+          <h4>Magnetic levitation</h4>
+          <p>System identification and linearization of a steel ball held under an electromagnet, sensed with an LED and photoresistor, then an analog op-amp lead compensator designed and built as a circuit.</p>
         </div>
       </div>
     </div>
