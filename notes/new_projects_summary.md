@@ -19,3 +19,48 @@ Already on the site, so excluded: Allegro, drone racing, rocket, VR teleop, G1 +
 Skipped: ME249 (ML surrogate homework), ME C162 CG envelope, ME127 composites poster, ME100 buzzer demo, homework-only courses.
 
 Report PDFs are not copied to the site: these are reused course assignments. You decide whether to publish them.
+
+---
+## Deeper pass (Dec 10 evening): EE C128, ME244, ME292B
+
+Source: the bCourses export in ~/Downloads/bCourses plus the Desktop class folders.
+
+### EE C128 / ME C134 (Spring 2024), all labs
+Team for every lab: Samuel Mankoff, Chris Brazda, Aaron Zheng, Allan Sean Ramirez (Section 201).
+1. Lab 1: MATLAB/Simulink modelling (intro).
+2. Lab 2: equilibria, stability, linearisation (sim).
+3. Lab 3: Quanser cart hardware + proportional control.
+4. Lab 4: model-based position control of the cart (hardware).
+5. Labs 5a/5b: **magnetic levitation on real hardware**. Plant: a steel ball under a coil, ball position read by an LED/photoresistor. Lab 5a was system ID and linearisation of the plant. Lab 5b was an **analog op-amp lead compensator**, Gc(s)=Kc(1+s/zc)/(1+s/pc), designed for an open-loop DC gain of 2 and a pole/zero ratio of about 20, and built as a circuit.
+   - What exists on the Mac: only the 5a report (4 pp of pre-lab circuit derivations) and the 5b handout. There is no 5b report, data, photo or video, so there are **no real results to quote**.
+   - Worth a line in a combined card. A standalone card would need your own photos or numbers.
+   - Note: Lab5Final.pdf and the lab5*.csv files in that folder are actually ME136 Crazyflie files, misfiled there.
+6. Lab 6a (pole placement) and Lab 6b (Luenberger observer): these are the **last labs**, the inverted pendulum on real hardware described above. 6b figure saved: hardware angle with no noise / with injected noise / observer estimate.
+
+**Recommendation:** one card, "EE C128 feedback control on hardware: maglev + inverted pendulum".
+
+### ME244 (Spring 2026), every project (all solo; Zohdi's drone digital-twins course)
+- P1: Newton's method + GA basics.
+- P2: handwritten derivations.
+- P3: **swarm GA** (ranked #1 earlier).
+- P4: quadrotor rigid-body flight dynamics + structural (elastostatic) sim of the frame: hover, free-fall, yaw.
+- P5: GA material selection for drone structures.
+- P6: LiDAR surface scanning and point-cloud reconstruction. The plot is too plain to use.
+- P7: **aerial firefighting** (ranked #2).
+- P8: nonlinear system ID for a crop-field digital twin.
+- Recommendation: a single "ME244 drone digital twins" card led by P3 and P7, listing P4/P6/P8 as one line each. No new visuals are needed beyond the P3/P7 clips.
+
+### ME292B (Fall 2025, legged robots)
+- Beyond the G1 seismic and Go1 projects, there is the Cassie mini-project (already on the site) and HW1–7.
+- HW7 is a **3-link biped walking gait**: fmincon trajectory optimisation of virtual-constraint (HZD) outputs with IO linearisation, a periodic gait at ≥0.7 m/s, and friction and periodicity constraints. It's homework-level but would make a nice walking animation if re-run (MATLAB, not done yet). Optional.
+
+### ME292B (Spring 2026, multi-robot systems)
+- Your team project (Team 7: Roshan Joshua Thomas, Samuel Mankoff, Shreya Sinha) was a **literature survey**: "Cooperative control and consensus in medical micro/nanorobot swarms" (proposal, survey paper and 19-slide deck). It has no implementation, so I'd leave it off or list it under writing.
+- "Final project_292B.pdf" in that folder is **another team's paper** (Chamakura, Park: Stackelberg coordination). Don't use it.
+
+### Updated overall ranking of new candidates
+1. ME244 drone digital twins (swarm GA + firefighting), solo, with clips.
+2. EE C128 hardware controls (inverted pendulum: state feedback + observer, with a hardware plot; maglev analog lead compensator as a line).
+3. ME292B HW7 3-link HZD walker: optional, needs a re-run to get a visual.
+4. ME132 pendulum swing-up: optional.
+Not worth adding: ME292B Sp26 survey, ME249, ME C162, ME127, ME100.
