@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Samuel Mankoff | Mechanical & Robotics Engineer</title>
-  <meta name="description" content="Portfolio of Samuel Mankoff - Robotics Engineer at UC Berkeley" />
+  <title>Samuel Mankoff | Robotics Engineer: Controls, Robot Learning & Estimation</title>
+  <meta name="description" content="Portfolio of Samuel Mankoff, robotics engineer working on controls, robot learning and state estimation. UC Berkeley MS." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +201,12 @@
       padding: 30px; position: relative;
     }
     
+    .project-image.ph {
+      display: grid; place-items: center; text-align: center; padding: 16px;
+      color: #fff; font-weight: 600; font-size: 18px; letter-spacing: 0.3px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+    }
+
     .close-btn {
       position: absolute; top: 15px; right: 20px;
       font-size: 24px; cursor: pointer; color: var(--muted);
@@ -222,24 +228,25 @@
       <div class="nav-links">
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
-        <a href="pdf/SMankoff_CV.pdf" target="_blank">Resume ↗</a> 
+        <a href="pdf/Samuel_Mankoff_Resume.pdf" target="_blank">Resume ↗</a> 
         <a href="https://github.com/samuel-mankoff" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/samuel-mankoff" target="_blank">LinkedIn</a>
       </div>
     </div>
   </div>
 
   <header class="hero">
     <div class="wrap">
-      <h1>Mechanical & Robotics Engineer</h1>
+      <h1>Robotics Engineer</h1>
       <p class="hero-sub">
-        MS Mechanical Engineering at <b>UC Berkeley</b>. <br>
-        Specializing in the intersection of mechanical design, system dynamics, and advanced control for complex autonomous systems</b>.
+        Controls, robot learning and state estimation for robots that have to work outside simulation. <br>
+        Robotics engineer at an early-stage embodied AI startup in the Bay Area. <b>UC Berkeley</b> MS, Control of Robotic and Autonomous Systems (2026).
       </p>
       <div class="tag-row">
-        <span class="pill brand">Robotics Software</span>
+        <span class="pill brand">Robot Learning & Sim2Real</span>
         <span class="pill brand">Dynamics & Control</span>
-        <span class="pill brand">Simulation & Analysis</span>
-        <span class="pill brand">Mechanical Design </span>
+        <span class="pill brand">State Estimation</span>
+        <span class="pill brand">Robotics Software</span>
       </div>
     </div>
   </header>
@@ -288,7 +295,7 @@
             <h3>Nonlinear MPC for Drones</h3>
             <p>Designed a Nonlinear MPC to autonomously dock a quadcopter onto a moving delivery truck.</p>
             <div style="margin-top:12px; display:flex; gap:10px;">
-              <a href="MPC_Final_Project (3).pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
+              <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
               <a href="MPC_Code.ipynb" target="_blank" class="pill accent" style="text-decoration:none; color:var(--bg);">View Code (Colab) 💻</a>
             </div>
           </div>
@@ -302,7 +309,7 @@
             </div>
             
             <h3>Cassie Robot Stabilization</h3>
-            <p>Implemented a feedback controller in MATLAB to stabilize and simulate the Cassie bipedal robot walking dynamics.</p>
+            <p>Built a QP-based balance controller in MATLAB that keeps the Cassie biped standing under an external push, distributing foot contact forces within friction limits.</p>
         
             <div style="margin-top:12px;">
               <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand" style="text-decoration:none;">View Code on GitHub ↗</a>
@@ -318,7 +325,7 @@
             <h3>Constitutive Modeling (VUMAT)</h3>
             <p>Derived finite-strain thermoelasticity subroutines for high-speed impact simulations.</p>
             <div style="margin-top:12px;">
-              <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
+              <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
             </div>
           </div>
         
@@ -344,7 +351,7 @@
           </div>
         
           <div class="card">
-            <img src="images/turbine_thumb.png" alt="Wind Turbine" class="project-image">
+            <div class="project-image ph">Wind Turbine Design</div>
             <div class="tag-row">
               <span class="pill accent">SolidWorks</span>
               <span class="pill">FEA</span>
@@ -446,24 +453,24 @@
       <div class="skills-grid">
         
         <div class="skill-category">
-          <h4>Mechanical Design</h4>
+          <h4>Dynamics & Control</h4>
           <ul class="skill-list">
-            <li>SolidWorks / CAD</li>
-            <li>GD&T & DFM</li>
-            <li>Rapid Prototyping</li>
-            <li>Finite Element Analysis</li>
-            <li>Mechatronic Integration</li>
+            <li>Model Predictive Control (MPC / NMPC)</li>
+            <li>Trajectory Optimization</li>
+            <li>LQR, PID & Classical Control</li>
+            <li>Inverse Kinematics & Dynamics</li>
+            <li>System Identification</li>
           </ul>
         </div>
 
         <div class="skill-category">
-          <h4>Dynamics & Control</h4>
+          <h4>Robot Learning & Estimation</h4>
           <ul class="skill-list">
-            <li>Model Predictive Control</li>
-            <li>State Estimation (Kalman)</li>
-            <li>Reinforcement Learning (RL)</li>
-            <li>Trajectory Optimization/Planning</li>
-            <li>PID & Classical Control</li>
+            <li>Reinforcement Learning (PPO)</li>
+            <li>Sim2Real Transfer</li>
+            <li>Grasp Synthesis</li>
+            <li>State Estimation (EKF/UKF)</li>
+            <li>Sensor Fusion</li>
           </ul>
         </div>
 
@@ -472,20 +479,20 @@
           <ul class="skill-list">
             <li>Python & C++</li>
             <li>ROS 2 / Linux</li>
+            <li>PyTorch</li>
             <li>MATLAB / Simulink</li>
             <li>Embedded (ESP32/STM32)</li>
-            <li>Git & Version Control</li>
           </ul>
         </div>
 
         <div class="skill-category">
-          <h4>Simulation</h4>
+          <h4>Simulation & Tools</h4>
           <ul class="skill-list">
-            <li>MuJoCo </li>
+            <li>Isaac Sim</li>
+            <li>MuJoCo</li>
+            <li>Pyomo / IPOPT / CVXPY</li>
             <li>Abaqus (FEA & Subroutines)</li>
-            <li>SolidWorks Simulation</li>
-            <li>RViz (ROS Visualization)</li>
-            <li>Pyomo / Optimization</li>
+            <li>SolidWorks / CAD</li>
           </ul>
         </div>
 
@@ -506,9 +513,50 @@
       </div>
 
       <div class="grid-3">
-        
+
+        <div class="card" onclick="openModal('m-allegro')" style="cursor:pointer;">
+          <video src="images/allegro_hw.mp4" poster="images/allegro_hw.jpg" class="project-image" autoplay muted loop playsinline aria-label="RL policy rotating a cube on a physical Allegro hand"></video>
+          <div class="tag-row">
+            <span class="pill accent">RL</span>
+            <span class="pill">ROS 2</span>
+            <span class="pill">MuJoCo</span>
+            <span class="pill">Isaac Sim</span>
+          </div>
+          <h3>Sim2Real Dexterous Manipulation (Allegro Hand)</h3>
+          <p>Deployed simulation-trained RL policies on a physical 16-DOF Allegro hand over ROS 2, with a custom multi-finger IK solver and force-closure grasp synthesis.</p>
+          <div style="margin-top:12px; display:flex; gap:10px;">
+            <a href="pdf/Allegro_Sim2Real_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('m-dronerace')" style="cursor:pointer;">
+          <video src="images/drone_racing.mp4" poster="images/drone_racing.jpg" class="project-image" autoplay muted loop playsinline aria-label="RL policy flying a quadcopter with a slung payload through race gates in Isaac Sim"></video>
+          <div class="tag-row">
+            <span class="pill accent">RL (PPO)</span>
+            <span class="pill">Isaac Sim</span>
+            <span class="pill">Python</span>
+          </div>
+          <h3>Autonomous Drone Racing with Slung Payload</h3>
+          <p>Trained a quadcopter with PPO across 500 parallel Isaac Sim environments to race a track while carrying a swinging payload of 5–25% of vehicle mass.</p>
+          <div style="margin-top:12px; display:flex; gap:10px;">
+            <a href="https://docs.google.com/presentation/d/1UCuL9ecS5k2_lEiEz-czer08CCw8piVyZF_9kFcOUL8/edit?usp=sharing" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">View Slides ↗</a>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal('m-rocket')" style="cursor:pointer;">
+          <video src="images/rocket_montage.mp4" poster="images/rocket_montage.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="Simulated rocket landings from four hard starting conditions"></video>
+          <div class="tag-row">
+            <span class="pill accent">GNC</span>
+            <span class="pill">MATLAB</span>
+            <span class="pill">Optimal Control</span>
+          </div>
+          <h3>Rocket Landing Control Architecture</h3>
+          <p>Designed a 4-phase landing state machine with differential-flatness inversion, fuel-aware guidance and thrust allocation; lands from 45° tilt, 120 m offsets and 40 m/s descents with about 70% fuel remaining.</p>
+          <p style="font-size:13px; color:var(--muted); margin-top:8px;">Code available on request (course project, kept private for academic integrity).</p>
+        </div>
+
         <div class="card" onclick="openModal('m-teleop')" style="cursor:pointer;">
-          <img src="images/Quest_ur7e.png" alt="VR Teleop" class="project-image">
+          <video src="images/teleop_v2.mp4" poster="images/teleop_v2.jpg" class="project-image" autoplay muted loop playsinline aria-label="UR7e arm picking up a green block under VR teleoperation"></video>
           <div class="tag-row">
             <span class="pill accent">ROS 2</span>
             <span class="pill">Python</span>
@@ -532,8 +580,8 @@
             <span class="pill">MuJoCo</span>
             <span class="pill">PyTorch</span>
           </div>
-          <h3>Seismic Stability (Unitree Go1)</h3>
-          <p>Trained RL policies for a quadruped to recover from ground velocity surges. Based on mjlab framework.</p>
+          <h3>Seismic Stability (Unitree G1 Humanoid)</h3>
+          <p>Trained RL policies in mjlab (MuJoCo) that keep a Unitree G1 humanoid standing through earthquake-like disturbances: sudden torso pushes up to ±3 m/s and random foot forces up to ±75 N.</p>
           
           <div style="margin-top:12px; display:flex; gap:10px;">
             <a href="pdf/ME292b.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">View Slides ↗</a>
@@ -550,23 +598,53 @@
           <p>Designed a Nonlinear MPC to autonomously dock a quadcopter onto a moving delivery truck.</p>
           
           <div style="margin-top:12px; display:flex; gap:10px;">
-            <a href="MPC_Final_Project (3).pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
+            <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
             <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill accent" onclick="event.stopPropagation()" style="text-decoration:none; color:var(--bg);">View Code (Colab) 💻</a>
           </div>
         </div>
 
+        <div class="card" onclick="openModal('m-me244')" style="cursor:pointer;">
+          <video src="images/me244_drone_swarm.mp4" poster="images/me244_drone_swarm.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="Simulated drone swarm mapping targets among obstacles"></video>
+          <div class="tag-row">
+            <span class="pill accent">Genetic Algorithms</span>
+            <span class="pill">Python</span>
+          </div>
+          <h3>Drone Swarm &amp; Firefighting Digital Twins</h3>
+          <p>Tuned a 15-drone swarm controller with a genetic algorithm: the best design mapped 99 of 100 targets with no drones lost. Also optimized an aerial firefighting drop (80% → 85% on target).</p>
+        </div>
+
         <div class="card" onclick="openModal('m-cassie')" style="cursor:pointer;">
-          <img src="images/cassie.png" alt="Cassie Robot Stabilizing" class="project-image"> 
+          <img src="images/cassie.png" alt="Cassie robot balancing in simulation" class="project-image"> 
           <div class="tag-row">
             <span class="pill accent">MATLAB</span>
             <span class="pill">Feedback Control</span>
           </div>
           <h3>Cassie Robot Stabilization</h3>
-          <p>Implemented a feedback controller in MATLAB to stabilize and simulate the Cassie bipedal robot walking dynamics.</p>
+          <p>Built a QP-based balance controller in MATLAB that keeps the Cassie biped standing under an external push, distributing foot contact forces within friction limits.</p>
           
           <div style="margin-top:12px;">
             <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">View Code on GitHub ↗</a>
           </div>
+        </div>
+
+        <div class="card" onclick="openModal('m-biped')" style="cursor:pointer;">
+          <video src="images/biped_hzd.mp4" poster="images/biped_hzd.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="3-link biped walking with an optimized HZD gait"></video>
+          <div class="tag-row">
+            <span class="pill accent">Trajectory Optimization</span>
+            <span class="pill">MATLAB</span>
+          </div>
+          <h3>Biped Walking with HZD</h3>
+          <p>Optimized a periodic walking gait for a 3-link biped with virtual constraints and feedback linearization; it settles into a stable 1.2 m/s gait within about five steps.</p>
+        </div>
+
+        <div class="card" onclick="openModal('m-c128')" style="cursor:pointer;">
+          <img src="images/c134_pendulum_observer_hw.png" alt="Inverted pendulum angle on hardware: raw, with noise, and observer estimate" class="project-image" style="object-fit:contain; background:#fff;">
+          <div class="tag-row">
+            <span class="pill accent">State Feedback</span>
+            <span class="pill">Hardware</span>
+          </div>
+          <h3>Feedback Control on Real Hardware</h3>
+          <p>Balanced a Quanser inverted pendulum with pole-placement state feedback and a Luenberger observer, and designed an analog lead compensator for magnetic levitation (team of 4).</p>
         </div>
 
         <div class="card" onclick="openModal('m-vumat')" style="cursor:pointer;">
@@ -576,10 +654,10 @@
             <span class="pill">Abaqus</span>
           </div>
           <h3>Constitutive Modeling (VUMAT)</h3>
-          <p>Derived finite-strain thermoelasticity subroutines for high-speed impact simulations.</p>
+          <p>Implemented a finite-strain thermoelastic material model in Abaqus as a custom Fortran VUMAT, verified against analytical solutions.</p>
           
           <div style="margin-top:12px;">
-            <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
+            <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
           </div>
         </div>
 
@@ -598,16 +676,16 @@
           </div>
         </div>
 
-        <div class="card" onclick="openModal('m-cpp')" style="cursor:pointer;"> <img src="images/Crazyflie-drone.png" alt="C++ Drone" class="project-image">
+        <div class="card" onclick="openModal('m-cpp')" style="cursor:pointer;"> <video src="images/flight_controller.mp4" poster="images/flight_controller.jpg" class="project-image" autoplay muted loop playsinline aria-label="Quadcopter flying over a wall in a netted arena and landing near the target"></video>
           <div class="tag-row">
             <span class="pill accent">C++</span>
             <span class="pill">Embedded</span>
           </div>
           <h3>Custom Flight Controller</h3>
-          <p>Implemented a cascaded PID controller and state estimator in C++ on a microcontroller for obstacle navigation.</p>
+          <p>Wrote real-time embedded C++ for state estimation (IMU, optical flow, range) and PID control; flies over a wall and lands within 11&nbsp;cm of the target.</p>
         </div>
 
-        <div class="card" onclick="openModal('m-tracker')" style="cursor:pointer;"> <img src="images/Path_tracker.png" alt="Embedded Device" class="project-image">
+        <div class="card" onclick="openModal('m-tracker')" style="cursor:pointer;"> <img src="images/path_tracker.jpg" alt="Path tracker pointing mechanism CAD" class="project-image" style="object-fit:contain; background:#fff;">
           <div class="tag-row">
             <span class="pill accent">Embedded</span>
             <span class="pill">C</span>
@@ -617,7 +695,7 @@
           <p>Designed a mechatronic device using ESP32 and IMU sensor fusion to maintain absolute heading.</p>
         </div>
 
-        <div class="card" onclick="openModal('m-turbine')" style="cursor:pointer;"> <img src="images/turbine_thumb.png" alt="Wind Turbine" class="project-image">
+        <div class="card" onclick="openModal('m-turbine')" style="cursor:pointer;"> <img src="images/turbine.jpg" alt="Wind turbine rotor CAD" class="project-image" style="object-fit:contain; background:#fff;">
           <div class="tag-row">
             <span class="pill accent">SolidWorks</span>
             <span class="pill">FEA</span>
@@ -638,20 +716,28 @@
       </div>
 
       <div class="grid-2">
+        <div class="card" onclick="openModal('m-current')">
+          <div class="project-image ph">Embodied AI</div>
+          <div class="tag-row"><span class="pill">Full-time · Jul 2026–Present</span></div>
+          <h3>Early-stage Embodied AI Startup</h3>
+          <p style="margin-bottom: 10px; color: var(--text);"><b>Member of Technical Staff, R&D (Robotics)</b></p>
+          <p>Work across data, perception and robot control for robots that learn skills from human demonstration.</p>
+        </div>
+
         <div class="card" onclick="openModal('m-taylor')">
           <img src="images/TaylromadeBall.png" alt="TaylorMade Golf" class="project-image" style="object-fit: contain; background: #fff; padding: 20px;">
           <div class="tag-row"><span class="pill">Internship</span></div>
           <h3>TaylorMade Golf</h3>
           <p style="margin-bottom: 10px; color: var(--text);"><b>R&D Engineering Intern</b></p>
-          <p>Conducted golf ball testing and data analysis to validate performance metrics for next-gen ball designs.</p>
+          <p>Built an automated test fixture and computer vision classifier for R&D ball testing: ~95% pass/fail accuracy and 35% higher test throughput.</p>
         </div>
 
         <div class="card" onclick="openModal('m-fsae')">
           <img src="images/FSAE.png" alt="Formula Electric Car" class="project-image">
           <div class="tag-row"><span class="pill">Competition Team</span></div>
           <h3>Formula Electric (FSAE)</h3>
-          <p style="margin-bottom: 10px; color: var(--text);"><b>Mechanical Design Team</b></p>
-          <p>Designed and manufactured steering, suspension, and testing components for an electric racecar.</p>
+          <p style="margin-bottom: 10px; color: var(--text);"><b>Vehicle Dynamics Engineer · 2023–2025</b></p>
+          <p>Led steering system design, instrumented it with high-resolution sensors, and validated vehicle dynamics models against track telemetry.</p>
         </div>
       </div>
     </div>
@@ -847,6 +933,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">VR Teleoperation for LfD</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">ROS 2 • Meta Quest 3 • UR7e</p>
+      <video src="images/teleop_v2.mp4" poster="images/teleop_v2.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">The UR7e arm picking up a block under VR teleoperation (2× speed).</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -867,6 +955,7 @@
         </div>
         <div style="margin-top:20px;">
            <a href="https://zhenga1.github.io/vr-teleop-robotics/" target="_blank" class="pill brand">View Website ↗</a>
+           <a href="https://github.com/samuel-mankoff/meceng206a-Final-Project" target="_blank" class="pill brand">GitHub Repo 💻</a>
         </div>
       </div>
     </div>
@@ -875,25 +964,32 @@
   <div id="m-unitree" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2 style="margin-bottom: 5px;">Seismic Stability (Unitree Go1)</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Reinforcement Learning • MuJoCo</p>
+      <h2 style="margin-bottom: 5px;">Seismic Stability (Unitree G1 Humanoid)</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Reinforcement Learning • MuJoCo (mjlab) • Fall 2025</p>
+      <video src="images/g1_seismic.mp4" poster="images/g1_seismic.jpg" autoplay muted loop playsinline style="width:100%; max-height:420px; object-fit:contain; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Trained G1 policy in simulation, using its arms to counterbalance and stepping to recover.</p>
 
       <div class="star-grid">
         <div class="star-item">
           <h4>Motivation</h4>
-          <p>Legged robots struggle with sudden ground displacements (e.g., earthquakes or slipping). Standard position control fails because it cannot adapt compliance in real-time.</p>
+          <p>Biped robots in homes will have to stay upright in seismically active regions, where the ground can jolt suddenly in any direction.</p>
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
           <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
-            <li><b>Training:</b> Trained a policy using PPO (Proximal Policy Optimization) in MuJoCo (mjlab framework).</li>
-            <li><b>Reward Shaping:</b> Designed a custom reward function that penalized base-height deviation and joint velocity spikes while heavily rewarding continuous foot contact time.</li>
-            <li><b>Domain Randomization:</b> Varied ground friction and impulse magnitude during training to improve sim-to-real robustness.</li>
+            <li><b>Earthquake simulation:</b> Two disturbance modes: instant torso velocity changes (V<sub>x</sub> ±3 m/s, V<sub>y</sub> ±0.5 m/s, every 1–3 s) and frequent random foot forces (up to ±75 N).</li>
+            <li><b>Reward design:</b> Rewards for staying alive, foot contact and nominal posture; penalties on foot slip, knee collapse, base velocity, angular momentum (which encourages arm swing) and action rate.</li>
+            <li><b>Terminations:</b> Falls past 90° tilt, base height below 0.3 m, 6 s episodes.</li>
           </ul>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>The policy successfully recovered from ground velocity surges 3x higher than the baseline controller, maintaining upright stability where other methods capsized.</p>
+          <p>The policy holds its posture, swings its arms to counterbalance and takes recovery steps. In stress tests it resisted most 5 m/s pushes and foot forces up to ±150 N. A knee-height penalty fixed an early policy that dropped to its knees to absorb pushes.</p>
+        </div>
+                <div class="star-item">
+          <h4>Also in this course: Unitree Go1</h4>
+          <p>A separate project on the Go1 quadruped in simulation, following forward, lateral and yaw velocity commands.</p>
+          <video src="images/go1.mp4" poster="images/go1.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-top:8px; background:#fff;"></video>
         </div>
         <div style="margin-top:20px;">
            <a href="pdf/ME292b.pdf" target="_blank" class="pill brand">View Slides ↗</a>
@@ -906,27 +1002,32 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Nonlinear MPC for Drones</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Optimal Control • Pyomo • IPOPT</p>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Optimal Control • Pyomo • IPOPT • CVXPY • Fall 2025</p>
+      <video src="images/nmpc_landing.mp4" poster="images/nmpc_landing.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">NMPC tracking a moving, sloped platform under gusting wind, stepping through its Climb, Approach, Sync and Land phases.</p>
 
       <div class="star-grid">
         <div class="star-item">
           <h4>Motivation</h4>
-          <p>Autonomous docking on moving targets (e.g., delivery trucks) requires aggressive maneuvering that defies linear assumptions.</p>
+          <p>Landing delivery drones on moving trucks would remove the need for fixed docking stations, but docking on a moving, sloped platform in wind needs aggressive maneuvering that breaks linear assumptions.</p>
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
           <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
-            <li><b>Dynamics:</b> Derived full 12-state nonlinear equations of motion to capture pitch/roll coupling effects(only use 6-state equations of motion for modeling in 2D).</li>
-            <li><b>Optimization:</b> Formulated as a Constrained Finite Time Optimal Control (CFTOC) problem using <b>Pyomo</b> and solved via <b>IPOPT</b>.</li>
-            <li><b>Constraints:</b> Hard-coded actuator saturation limits and safety corridors to prevent crashes during the approach phase.</li>
+            <li><b>Model:</b> 6-state planar quadcopter (position, pitch and their rates) with front and rear thrust inputs and wind disturbance forces.</li>
+            <li><b>Reference generation:</b> A finite state machine (Climb, Approach, Sync, Land) builds the reference over the horizon, predicting the platform's motion and adjusting for road grade.</li>
+            <li><b>Linear MPC baseline:</b> Hover-linearized model as a QP in CVXPY/OSQP, with an infinite-horizon LQR terminal cost and soft pitch constraints.</li>
+            <li><b>Nonlinear MPC:</b> Full nonlinear dynamics as a CFTOC problem in <b>Pyomo</b>, solved with <b>IPOPT</b>, with hard thrust limits.</li>
           </ul>
         </div>
         <div class="star-item">
-          <h4>Key Challenges</h4>
-          <p>Linear MPC failed at pitch angles >15° due to linearization errors. Switching to Nonlinear MPC solved this but required optimizing the solver horizon to run in real-time.</p>
+          <h4>Outcomes</h4>
+          <p>Linear MPC tracked well in calm conditions but overshot vertically and saturated its constraints in wind. NMPC used more aggressive maneuvering, relaxing the pitch limit from 25° to 45°, to reject disturbances and converge in both axes, at a higher computational cost.</p>
         </div>
-        <div style="margin-top:20px;">
-           <a href="MPC_Final_Project (3).pdf" target="_blank" class="pill brand">Read Report 📄</a>
+        <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+           <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
+           <a href="https://youtu.be/B-km3JaBA3M" target="_blank" class="pill brand">Watch Presentation ▶</a>
+           <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill brand">View Code (Colab) 💻</a>
         </div>
       </div>
     </div>
@@ -936,7 +1037,8 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Cassie Robot Stabilization</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Feedback Control • MATLAB</p>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Whole-Body Control • Quadratic Programming • MATLAB</p>
+      <img src="images/cassie.png" alt="Cassie robot in simulation" style="width:100%; border-radius:8px; margin-bottom:12px;">
 
       <div class="star-grid">
         <div class="star-item">
@@ -945,11 +1047,11 @@
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>I linearized the robot's dynamics around a fixed operating point (standing height). I designed an <b>LQR (Linear Quadratic Regulator)</b> state-space controller in MATLAB to optimally balance state error against control effort.</p>
+          <p>PD feedback on center-of-mass position and torso orientation sets a desired body wrench. A <b>quadratic program</b> (quadprog) then distributes contact forces across the four foot contact points to produce that wrench, subject to friction-cone and unilateral-contact constraints, with extra cost on foot pitch moments. The forces map to joint torques through the contact Jacobians, on top of a joint-space PD term. The robot is simulated with full rigid-body dynamics (Featherstone spatial-vector algorithms).</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>Stabilized the simulation against external impulse disturbances, allowing the robot to return to a vertical equilibrium automatically.</p>
+          <p>Keeps Cassie standing in simulation while a sustained external force pushes on the torso.</p>
         </div>
         <div style="margin-top:20px;">
            <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand">View Code ↗</a>
@@ -971,11 +1073,11 @@
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>We conducted physical wind tunnel testing on an airfoil using strain gauges to measure lift/drag. I then recreated the setup in <b>Ansys Fluent</b> using the <b>K-Omega SST</b> turbulence model, ensuring mesh convergence at the boundary layer.</p>
+          <p>We tested an airfoil in a wind tunnel, measuring drag and downforce with a calibrated strain gauge and airspeed with pitot tubes, from 0 to 1700 RPM fan speed at 0°, 5° and 10° angles of attack. We then recreated the setup in Ansys Fluent with the k-ω SST turbulence model and a 0.1 mm mesh, and compared the two with propagated measurement uncertainty.</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p><b>Drag:</b> CFD matched physical data within 5%.<br><b>Downforce:</b> CFD deviated by >10%, revealing that K-Omega SST struggles to predict flow separation at high angles of attack.</p>
+          <p><b>Drag:</b> CFD accurately predicted the wind-tunnel drag. <b>Downforce:</b> CFD fell outside the ±10% error band and the strain gauge's uncertainty, so the model needs adjustment before it can be trusted for downforce.</p>
         </div>
         <div style="margin-top:20px;">
            <a href="pdf/ME103.pdf" target="_blank" class="pill brand">View Analysis Slides ↗</a>
@@ -993,18 +1095,220 @@
       <div class="star-grid">
         <div class="star-item">
           <h4>Motivation</h4>
-          <p>Standard material libraries fail to capture the thermodynamic coupling (heating due to deformation) that occurs during high-speed impact events.</p>
+          <p>Standard material libraries don't capture thermoelastic coupling: how temperature changes and large deformations drive each other in materials like rubber.</p>
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>I derived the finite-strain thermoelastic constitutive equations from first principles. I implemented these in a custom <b>Fortran VUMAT</b> subroutine, using a radial return mapping algorithm to update stress states at each integration point.</p>
+          <p>Implemented a finite-strain isotropic thermoelastic material in Abaqus/Explicit as a custom Fortran VUMAT subroutine: a multiplicative split of the deformation gradient into thermal and elastic parts, Hencky (logarithmic) elastic strain, and thermal effects acting on the volumetric stress. Two temperature modes share one subroutine: a prescribed heating ramp for verification and an adiabatic mode for loaded simulations.</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>The subroutine successfully predicted adiabatic temperature rise during impact, verified against analytical benchmarks.</p>
+          <p>Verified free thermal expansion of an unconstrained cube against the analytical solution, then simulated components under tension and compression, capturing the coupled deformation and temperature change.</p>
         </div>
         <div style="margin-top:20px;">
-           <a href="Thermoelasticity_Report (1).pdf" target="_blank" class="pill brand">Read Report 📄</a>
+           <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-allegro" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Sim2Real Dexterous Manipulation</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">16-DOF Allegro Hand • MuJoCo • Isaac Sim • ROS 2 • Mar–Apr 2026</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-bottom:4px;">
+        <img src="images/allegro_isaac.jpg" alt="Training the in-hand cube reorientation policy in Isaac Sim" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+        <video src="images/allegro_hw.mp4" poster="images/allegro_hw.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px;"></video>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Left: training the cube reorientation policy in Isaac Sim. Right: the same policy running on the physical Allegro hand.</p>
+      <img src="images/allegro_grasp.gif" alt="Multi-finger grasp in MuJoCo" style="width:100%; border-radius:8px; margin-bottom:4px;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Multi-finger grasp synthesis and IK on an Allegro hand in MuJoCo.</p>
+
+      <div style="margin:0 0 8px;"><a href="pdf/Allegro_Sim2Real_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a></div>
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Goal</h4>
+          <p>Take dexterous manipulation policies trained in simulation and make them run safely on a real 16-DOF robotic hand.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li><b>Deployment:</b> Ran simulation-trained RL policies on the physical hand over ROS 2, zeroing encoder offsets to close the sim-to-real gap.</li><li><b>Control:</b> Tuned real-time control loops that turn network outputs into joint commands, with EMA low-pass filtering for smooth tracking by the hardware PD controllers.</li><li><b>Kinematics:</b> Wrote a custom multi-finger inverse kinematics solver in MuJoCo using numerical methods.</li><li><b>Grasping:</b> Formulated gradient-based grasp synthesis in Isaac Sim that satisfies force-closure constraints, comparing L2 and Q-distance metrics.</li></ul>
+        </div>
+        <div class="star-item">
+          <h4>My Role</h4>
+          <p>Built the full stack end to end, from simulation to hardware.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-dronerace" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Autonomous Drone Racing with Slung Payload</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Isaac Sim • PPO • Python • Apr–May 2026</p>
+      <video src="images/drone_racing.mp4" poster="images/drone_racing.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Trained policy flying the race track in Isaac Sim with the swinging slung payload.</p>
+      <div style="margin:0 0 8px;"><a href="https://docs.google.com/presentation/d/1UCuL9ecS5k2_lEiEz-czer08CCw8piVyZF_9kFcOUL8/edit?usp=sharing" target="_blank" class="pill brand">View Slides ↗</a></div>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Goal</h4>
+          <p>Race a quadcopter through a track as fast as possible while it carries a freely swinging slung payload.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li><b>Training:</b> Proximal Policy Optimization across 500 parallel Isaac Sim environments.</li><li><b>Observations:</b> Extended the observation space to 9D so the policy can sense and compensate for the payload (5–25% of baseline mass).</li><li><b>Reward design:</b> Dense rewards with dynamic waypoint planes and linear velocity penalties, favoring fast forward progress over pendulum swing and preventing shortcut exploits.</li></ul>
+        </div>
+        <div class="star-item">
+          <h4>My Role</h4>
+          <p>Worked across every part of the project: environment, observation design, reward shaping and training.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-rocket" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Rocket Landing Control Architecture</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">MATLAB • Differential Flatness • GNC • Apr–May 2026</p>
+      <video src="images/rocket_montage.mp4" poster="images/rocket_montage.jpg" autoplay muted loop playsinline controls style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">Closed-loop landings in the 5-DOF simulation from four hard starting conditions (sped up). Full fuel, no wind; pad is ±20 m.</p>
+      <table style="width:100%; border-collapse:collapse; font-size:13px; margin:0 0 16px;">
+        <thead><tr style="text-align:left; border-bottom:1px solid var(--border, #ddd);"><th style="padding:4px 6px;">Start</th><th style="padding:4px 6px;">Touchdown speed</th><th style="padding:4px 6px;">Fuel left</th><th style="padding:4px 6px;">Miss distance</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:4px 6px;">120 m offset, 25 m/s drift, 20° tilt</td><td style="padding:4px 6px;">0.77 m/s</td><td style="padding:4px 6px;">66.0%</td><td style="padding:4px 6px;">1.2 m</td></tr>
+          <tr><td style="padding:4px 6px;">45° tilt at 150 m</td><td style="padding:4px 6px;">0.31 m/s</td><td style="padding:4px 6px;">70.7%</td><td style="padding:4px 6px;">1.9 m</td></tr>
+          <tr><td style="padding:4px 6px;">35° tilt, spinning 17°/s, 30 m offset</td><td style="padding:4px 6px;">0.59 m/s</td><td style="padding:4px 6px;">71.7%</td><td style="padding:4px 6px;">3.1 m</td></tr>
+          <tr><td style="padding:4px 6px;">250 m, falling at 40 m/s</td><td style="padding:4px 6px;">0.23 m/s</td><td style="padding:4px 6px;">69.9%</td><td style="padding:4px 6px;">0.0 m</td></tr>
+        </tbody>
+      </table>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Goal</h4>
+          <p>Land a rocket precisely and fuel-efficiently across a wide flight envelope.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);"><li><b>Simulation:</b> Built a 5-DOF dynamics simulation in MATLAB.</li><li><b>Architecture:</b> Designed a hierarchical 4-phase finite state machine that isolates terminal approach dynamics from the nonlinear parts of the flight envelope.</li><li><b>Guidance & control:</b> Used differential-flatness inversion to map desired accelerations directly to actuator commands, with fuel-aware guidance and thrust allocation.</li></ul>
+        </div>
+        <div class="star-item">
+          <h4>My Role</h4>
+          <p>Solo project: dynamics, guidance, control and simulation.</p>
+          <p style="font-size:14px; color:var(--muted); margin-top:6px;">Code available on request. It is a course project that is reused each year, so the repository is kept private for academic integrity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-current" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Early-stage Embodied AI Startup</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Member of Technical Staff, R&D (Robotics) • Santa Clara, CA • Jul 2026–Present</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Role</h4>
+          <p>Work across data, perception and robot control for robots that learn skills from human demonstration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-me244" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Drone Swarm &amp; Firefighting Digital Twins</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Genetic Algorithms • Multi-Agent Control • Python • Spring 2026 (solo)</p>
+      <video src="images/me244_drone_swarm.mp4" poster="images/me244_drone_swarm.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Re-simulation of the GA's best swarm design: drones (black) map targets (green) while avoiding obstacles (red).</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Motivation</h4>
+          <p>Digital twins let you tune a multi-drone mission entirely in simulation before risking real hardware. This UC Berkeley course built one for a different drone task in each project.</p>
+        </div>
+        <div class="star-item">
+          <h4>Swarm mapping (main project)</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>Setup:</b> 15 point-mass drones in 3D with 25 obstacles and 100 targets to map.</li>
+            <li><b>Control:</b> A decentralized attract/repel law between drones, obstacles and targets, defined by 15 parameters.</li>
+            <li><b>Optimization:</b> A genetic algorithm tuned the parameters over 100 generations against a cost that weights unmapped targets, mission time and crashed drones.</li>
+            <li><b>Result:</b> The GA cut the cost from 13.5 to 5.9. Its best design mapped 99 of 100 targets with 0 of 15 drones lost, using 52% of the time budget.</li>
+          </ul>
+          <img src="images/me244_drone_swarm_ga_cost.png" alt="GA cost over generations" style="width:100%; border-radius:8px; margin-top:10px; background:#fff;">
+        </div>
+        <div class="star-item">
+          <h4>Aerial firefighting</h4>
+          <p>A digital twin of an aircraft dropping water on a fire with an updraft. A GA over 12 aircraft and nozzle parameters raised the share of droplets landing in the fire zone from 80% (reference design) to 85.4%.</p>
+          <video src="images/me244_aerial_firefighting.mp4" poster="images/me244_aerial_firefighting.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-top:8px; background:#fff;"></video>
+        </div>
+        <div class="star-item">
+          <h4>Other projects in the course</h4>
+          <p>Quadrotor rigid-body flight dynamics with a structural sim of the frame, LiDAR surface scanning with point-cloud reconstruction, and nonlinear system ID for a crop-field digital twin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-c128" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Feedback Control on Real Hardware</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">State Feedback • Observers • Analog Control • MATLAB/Simulink • Spring 2024</p>
+      <img src="images/c134_pendulum_observer_hw.png" alt="Inverted pendulum angle on hardware" style="width:100%; max-height:420px; object-fit:contain; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Pendulum angle on the Quanser hardware: without noise, with added sensor noise, and the observer's estimate under noise.</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Motivation</h4>
+          <p>The UC Berkeley EE C128 / ME C134 labs take controllers from model to real hardware, where friction, noise and unmodeled dynamics matter. Team project with Chris Brazda, Aaron Zheng and Allan Sean Ramirez.</p>
+        </div>
+        <div class="star-item">
+          <h4>Inverted pendulum (final labs)</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>State feedback:</b> Pole placement at −2±10j and −1.6±1.3j to balance the pendulum on a Quanser cart.</li>
+            <li><b>Observer:</b> A Luenberger observer (poles at −10±15j, −12±17j) estimated the full state from only cart position and pendulum angle.</li>
+            <li><b>Result:</b> Under injected noise, the observer tracked and settled better than numerical differentiation.</li>
+          </ul>
+        </div>
+        <div class="star-item">
+          <h4>Magnetic levitation</h4>
+          <p>System identification and linearization of a steel ball held under an electromagnet, sensed with an LED and photoresistor, then an analog op-amp lead compensator designed and built as a circuit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-biped" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <h2 style="margin-bottom: 5px;">Biped Walking with Hybrid Zero Dynamics</h2>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">Trajectory Optimization • Nonlinear Control • MATLAB (fmincon) • Fall 2025</p>
+      <video src="images/biped_hzd.mp4" poster="images/biped_hzd.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">The optimized gait in simulation: 1.20 m/s with 0.77 m steps.</p>
+
+      <div class="star-grid">
+        <div class="star-item">
+          <h4>Motivation</h4>
+          <p>Underactuated bipeds can't rely on a flat foot for balance, so walking has to come from a gait that is stable step to step. Hybrid zero dynamics (HZD) is a standard way to design one.</p>
+        </div>
+        <div class="star-item">
+          <h4>Technical Approach</h4>
+          <ul style="margin-top:5px; padding-left:20px; font-size:15px; color:var(--text);">
+            <li><b>Virtual constraints:</b> Joint trajectories defined as functions of the stance-leg angle, enforced with input-output feedback linearization.</li>
+            <li><b>Gait optimization:</b> fmincon searched the constraint parameters for a periodic gait, with speed, friction and periodicity constraints.</li>
+            <li><b>Hybrid model:</b> Continuous swing dynamics plus an impact map at each foot strike.</li>
+          </ul>
+        </div>
+        <div class="star-item">
+          <h4>Outcomes</h4>
+          <p>The walker converges to one periodic gait (1.20 m/s, 0.639 s per step) within about five steps, and later steps repeat to four digits. The stance foot stays planted, using at most 0.28 of the 0.75 friction limit.</p>
+          <img src="images/biped_hzd_limit_cycle.png" alt="Steps converging to a limit cycle" style="width:100%; border-radius:8px; margin-top:10px; background:#fff;">
         </div>
       </div>
     </div>
@@ -1014,7 +1318,9 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Custom Flight Controller</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">C++ • Embedded Systems</p>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">C++ • Embedded Systems • Sensor Fusion • Fall 2024</p>
+      <video src="images/flight_controller.mp4" poster="images/flight_controller.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#000;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Autonomous flight in the netted arena: the quadcopter clears the wall and lands near the target X.</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1023,11 +1329,11 @@
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>Implemented a <b>Cascaded PID</b> architecture (Position loop → Attitude loop → Rate loop) running at 500Hz. Wrote a complementary filter in C++ to fuse accelerometer and gyroscope data for low-drift state estimation.</p>
+          <p>Wrote object-oriented, real-time embedded C++ for a custom quadcopter flight controller. Built state estimation that fuses <b>IMU, optical flow and range sensors</b>, feeding high-frequency closed-loop <b>PID</b> control.</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>Achieved stable hover and obstacle navigation in a constrained environment.</p>
+          <p>Tuned PID gains through flight tests and validated estimator convergence. The drone flies autonomously over an obstacle wall and lands within <b>11&nbsp;cm</b> of the target.</p>
         </div>
       </div>
     </div>
@@ -1038,6 +1344,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Handheld Path-Tracker</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">ESP32 • Sensor Fusion</p>
+      <img src="images/path_tracker.jpg" alt="Path tracker CAD" style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">CAD of the pointing mechanism: two geared DC motors and a bevel-gear stage aim the home arrow.</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1057,6 +1365,8 @@
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Wind Turbine Design</h2>
       <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">SolidWorks • FEA</p>
+      <img src="images/turbine.jpg" alt="Wind turbine rotor CAD" style="width:100%; border-radius:8px; margin-bottom:4px; background:#fff;">
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Three-blade rotor and hub.</p>
 
       <div class="star-grid">
         <div class="star-item">
