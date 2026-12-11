@@ -646,13 +646,13 @@
           </div>
         </div>
 
-        <div class="card" onclick="openModal('m-cpp')" style="cursor:pointer;"> <img src="images/Crazyflie-drone.png" alt="C++ Drone" class="project-image">
+        <div class="card" onclick="openModal('m-cpp')" style="cursor:pointer;"> <video src="images/flight_controller.mp4" poster="images/flight_controller.jpg" class="project-image" autoplay muted loop playsinline aria-label="Quadcopter flying over a wall in a netted arena and landing near the target"></video>
           <div class="tag-row">
             <span class="pill accent">C++</span>
             <span class="pill">Embedded</span>
           </div>
           <h3>Custom Flight Controller</h3>
-          <p>Implemented a cascaded PID controller and state estimator in C++ on a microcontroller for obstacle navigation.</p>
+          <p>Wrote real-time embedded C++ for state estimation (IMU, optical flow, range) and PID control; flies over a wall and lands within 11&nbsp;cm of the target.</p>
         </div>
 
         <div class="card" onclick="openModal('m-tracker')" style="cursor:pointer;"> <img src="images/path_tracker.jpg" alt="Path tracker pointing mechanism CAD" class="project-image" style="object-fit:contain; background:#fff;">
@@ -1188,7 +1188,9 @@
     <div class="modal-content">
       <button class="close-btn" onclick="closeModal(event)">×</button>
       <h2 style="margin-bottom: 5px;">Custom Flight Controller</h2>
-      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">C++ • Embedded Systems</p>
+      <p style="color:var(--brand); font-weight:600; margin-bottom:20px;">C++ • Embedded Systems • Sensor Fusion • Fall 2024</p>
+      <video src="images/flight_controller.mp4" poster="images/flight_controller.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px; margin-bottom:4px; background:#000;"></video>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Autonomous flight in the netted arena: the quadcopter clears the wall and lands near the target X.</p>
 
       <div class="star-grid">
         <div class="star-item">
@@ -1197,11 +1199,11 @@
         </div>
         <div class="star-item">
           <h4>Technical Approach</h4>
-          <p>Implemented a <b>Cascaded PID</b> architecture (Position loop → Attitude loop → Rate loop) running at 500Hz. Wrote a complementary filter in C++ to fuse accelerometer and gyroscope data for low-drift state estimation.</p>
+          <p>Wrote object-oriented, real-time embedded C++ for a custom quadcopter flight controller. Built state estimation that fuses <b>IMU, optical flow and range sensors</b>, feeding high-frequency closed-loop <b>PID</b> control.</p>
         </div>
         <div class="star-item">
           <h4>Outcomes</h4>
-          <p>Achieved stable hover and obstacle navigation in a constrained environment.</p>
+          <p>Tuned PID gains through flight tests and validated estimator convergence. The drone flies autonomously over an obstacle wall and lands within <b>11&nbsp;cm</b> of the target.</p>
         </div>
       </div>
     </div>
