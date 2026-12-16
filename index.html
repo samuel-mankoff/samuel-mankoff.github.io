@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Samuel Mankoff | Robotics Engineer: Controls, Robot Learning & Estimation</title>
   <meta name="description" content="Portfolio of Samuel Mankoff, robotics engineer working on controls, robot learning and state estimation. UC Berkeley MS." />
+  <meta property="og:title" content="Samuel Mankoff | Robotics Engineer" />
+  <meta property="og:description" content="Controls, robot learning and state estimation. Sim-to-real RL, MPC, drones and legged robots. UC Berkeley MS." />
+  <meta property="og:image" content="https://samuel-mankoff.github.io/images/allegro_hw.jpg" />
+  <meta property="og:url" content="https://samuel-mankoff.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +127,8 @@
     }
     @media (max-width: 600px) {
       .skills-grid { grid-template-columns: 1fr; }
+      .nav-inner { flex-wrap: wrap; row-gap: 8px; }
+      .nav-links { flex-wrap: wrap; gap: 6px 16px; }
     }
 
     /* Grid Layout */
@@ -251,201 +258,6 @@
     </div>
   </header>
 
-  <!-- <section id="projects">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Selected Projects</h2>
-        <span>2024 - 2026</span>
-      </div>
-
-                 <div class="grid-3">
-          
-          <a href="https://zhenga1.github.io/vr-teleop-robotics/" target="_blank" class="card">
-            <img src="images/Quest_ur7e.png" alt="VR Teleop" class="project-image">
-            <div class="tag-row">
-              <span class="pill accent">ROS 2</span>
-              <span class="pill">Python</span>
-              <span class="pill">Hardware</span>
-            </div>
-            <h3>VR Teleoperation for LfD</h3>
-            <p>Architected a real-time teleoperation pipeline (<100ms latency) bridging a Meta Quest 3 and UR7e arm.</p>
-          </a>
-        
-          <div class="card">
-            <img src="images/unitree.gif" alt="Unitree RL" class="project-image">
-            <div class="tag-row">
-              <span class="pill accent">RL</span>
-              <span class="pill">MuJoCo</span>
-              <span class="pill">PyTorch</span>
-            </div>
-            <h3>Seismic Stability (Unitree Go1)</h3>
-            <p>Trained RL policies for a quadruped to recover from ground velocity surges. Based on mjlab framework.</p>
-            <div style="margin-top:12px; display:flex; gap:10px;">
-              <a href="pdf/ME292b.pdf" target="_blank" class="pill brand" style="text-decoration:none;">View Slides ↗</a>
-
-            </div>
-          </div>
-        
-          <div class="card">
-            <img src="images/MPC_drone.gif" alt="MPC Drone" class="project-image">
-            <div class="tag-row">
-              <span class="pill accent">Optimal Control</span>
-              <span class="pill">Pyomo</span>
-            </div>
-            <h3>Nonlinear MPC for Drones</h3>
-            <p>Designed a Nonlinear MPC to autonomously dock a quadcopter onto a moving delivery truck.</p>
-            <div style="margin-top:12px; display:flex; gap:10px;">
-              <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
-              <a href="MPC_Code.ipynb" target="_blank" class="pill accent" style="text-decoration:none; color:var(--bg);">View Code (Colab) 💻</a>
-            </div>
-          </div>
-
-           <div class="card">
-            <img src="images/cassie.png" alt="Cassie Robot Stabilizing" class="project-image"> 
-            
-            <div class="tag-row">
-              <span class="pill accent">MATLAB</span>
-              <span class="pill">Feedback Control</span>
-            </div>
-            
-            <h3>Cassie Robot Stabilization</h3>
-            <p>Built a QP-based balance controller in MATLAB that keeps the Cassie biped standing under an external push, distributing foot contact forces within friction limits.</p>
-        
-            <div style="margin-top:12px;">
-              <a href="https://github.com/samuel-mankoff/Cassie-Biped-Controller.git" target="_blank" class="pill brand" style="text-decoration:none;">View Code on GitHub ↗</a>
-            </div>
-          </div>
-        
-          <div class="card">
-            <img src="images/Abaqus.png" alt="Abaqus VUMAT" class="project-image">
-            <div class="tag-row">
-              <span class="pill accent">Fortran</span>
-              <span class="pill">Abaqus</span>
-            </div>
-            <h3>Constitutive Modeling (VUMAT)</h3>
-            <p>Derived finite-strain thermoelasticity subroutines for high-speed impact simulations.</p>
-            <div style="margin-top:12px;">
-              <a href="pdf/Thermoelasticity_Report.pdf" target="_blank" class="pill brand" style="text-decoration:none;">Read Report 📄</a>
-            </div>
-          </div>
-        
-          <div class="card">
-            <img src="images/Crazyflie-drone.png" alt="C++ Drone" class="project-image">
-            <div class="tag-row">
-              <span class="pill accent">C++</span>
-              <span class="pill">Embedded</span>
-            </div>
-            <h3>Custom Flight Controller</h3>
-            <p>Implemented a cascaded PID controller and state estimator in C++ on a microcontroller for obstacle navigation.</p>
-          </div>
-        
-          <div class="card">
-            <img src="images/Path_tracker.png" alt="Embedded Device" class="project-image">
-            <div class="tag-row">
-              <span class="pill accent">Embedded</span>
-              <span class="pill">C</span>
-              <span class="pill">ESP32</span>
-            </div>
-            <h3>Handheld Path-Tracker</h3>
-            <p>Designed a mechatronic device using ESP32 and IMU sensor fusion to maintain absolute heading.</p>
-          </div>
-        
-          <div class="card">
-            <div class="project-image ph">Wind Turbine Design</div>
-            <div class="tag-row">
-              <span class="pill accent">SolidWorks</span>
-              <span class="pill">FEA</span>
-            </div>
-            <h3>Wind Turbine Design</h3>
-            <p>Designed and manufactured a high-stiffness turbine blade assembly, validated via FEA and physical testing.</p>
-          </div> 
-
-         <div class="card">
-          <img src="images/windtunnel.png" alt="CFD vs Wind Tunnel" class="project-image">
-          
-          <div class="tag-row">
-            <span class="pill accent">Ansys CFD</span>
-            <span class="pill">Wind Tunnel</span>
-            <span class="pill">MATLAB</span>
-          </div>
-          
-          <h3>CFD Model Validation</h3>
-          <p>Validated an Ansys K-Omega SST turbulence model against physical wind tunnel data, analyzing drag/downforce error margins.</p>
-      
-          <div style="margin-top:12px;">
-            <a href="pdf/ME103.pdf" target="_blank" class="pill brand" style="text-decoration:none;">View Analysis Slides ↗</a>
-          </div>
-        </div>
-        
-        </div>
-      
-      </div>
-    </div>
-  </section> -->
-
-  <!-- <section id="projects">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>Selected Projects</h2>
-        <span>2024 - 2026</span>
-      </div>
-
-      <div class="grid-3">
-        
-        <div class="card">
-          <img src="images/teleop_thumb.png" alt="VR Teleop" class="project-image" onclick="openModal('m-teleop')">
-          <div class="tag-row">
-            <span class="pill accent">ROS 2</span>
-            <span class="pill">Python</span>
-            <span class="pill">Hardware</span>
-          </div>
-          <h3 onclick="openModal('m-teleop')" style="cursor:pointer;">VR Teleoperation for LfD</h3>
-          <p>Architected a real-time teleoperation pipeline (<100ms latency) bridging a Meta Quest 3 and UR7e arm.</p>
-          
-          <div style="margin-top:16px; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-            <a href="https://zhenga1.github.io/vr-teleop-robotics/" target="_blank" class="pill brand" style="text-align:center; padding:8px;">View Website ↗</a>
-            <a href="https://github.com/samuel-mankoff/meceng206a-Final-Project" target="_blank" class="pill accent" style="text-align:center; padding:8px; color:var(--bg);">GitHub Repo 💻</a>
-          </div>
-        </div>
-
-        <div class="card" onclick="openModal('m-unitree')" style="cursor:pointer;">
-          <img src="images/unitree_thumbnail.png" alt="Unitree RL" class="project-image">
-          <div class="tag-row"><span class="pill accent">RL</span><span class="pill">MuJoCo</span></div>
-          <h3>Seismic Stability (Unitree Go1)</h3>
-          <p>Trained RL policies for a quadruped to recover from ground velocity surges.</p>
-        </div>
-
-        <div class="card" onclick="openModal('m-mpc')" style="cursor:pointer;">
-          <img src="images/quad_land_thumb.png" alt="MPC Drone" class="project-image">
-          <div class="tag-row"><span class="pill accent">Optimal Control</span><span class="pill">Pyomo</span></div>
-          <h3>Nonlinear MPC for Drones</h3>
-          <p>Designed a Nonlinear MPC to autonomously dock a quadcopter onto a moving truck.</p>
-        </div>
-
-        <div class="card" onclick="openModal('m-cassie')" style="cursor:pointer;">
-          <img src="images/cassie_stabilize.gif" alt="Cassie Robot" class="project-image"> 
-          <div class="tag-row"><span class="pill accent">MATLAB</span><span class="pill">Control</span></div>
-          <h3>Cassie Robot Stabilization</h3>
-          <p>Implemented feedback control in MATLAB to stabilize bipedal walking dynamics.</p>
-        </div>
-
-        <div class="card" onclick="openModal('m-cfd')" style="cursor:pointer;">
-          <img src="images/cfd_thumb.png" alt="CFD Analysis" class="project-image">
-          <div class="tag-row"><span class="pill accent">Ansys CFD</span><span class="pill">Validation</span></div>
-          <h3>CFD Model Validation</h3>
-          <p>Validated Ansys turbulence models against physical wind tunnel data.</p>
-        </div>
-
-        <div class="card" onclick="openModal('m-vumat')" style="cursor:pointer;">
-          <img src="images/abaqus_thumbnail.png" alt="Abaqus" class="project-image">
-          <div class="tag-row"><span class="pill accent">Fortran</span><span class="pill">Abaqus</span></div>
-          <h3>Constitutive Modeling (VUMAT)</h3>
-          <p>Derived finite-strain thermoelasticity subroutines for high-speed impact.</p>
-        </div>
-
-      </div>
-    </div>
-  </section> -->
 
 
   <section class="skills-section">
@@ -569,12 +381,12 @@
             <a href="https://zhenga1.github.io/vr-teleop-robotics/" target="_blank" class="pill brand" 
                onclick="event.stopPropagation()" style="text-align:center; padding:8px;">View Website ↗</a>
             <a href="https://github.com/samuel-mankoff/meceng206a-Final-Project" target="_blank" class="pill accent" 
-               onclick="event.stopPropagation()" style="text-align:center; padding:8px; color:var(--bg);">GitHub Repo 💻</a>
+               onclick="event.stopPropagation()" style="text-align:center; padding:8px;">GitHub Repo 💻</a>
           </div>
         </div>
 
         <div class="card" onclick="openModal('m-unitree')" style="cursor:pointer;">
-          <img src="images/unitree.gif" alt="Unitree RL" class="project-image">
+          <video src="images/g1_seismic.mp4" poster="images/g1_seismic.jpg" class="project-image" style="object-fit:contain; background:#fff;" autoplay muted loop playsinline aria-label="Unitree G1 humanoid recovering from pushes in simulation"></video>
           <div class="tag-row">
             <span class="pill accent">RL</span>
             <span class="pill">MuJoCo</span>
@@ -599,7 +411,7 @@
           
           <div style="margin-top:12px; display:flex; gap:10px;">
             <a href="pdf/MPC_Quadcopter_Landing_Report.pdf" target="_blank" class="pill brand" onclick="event.stopPropagation()" style="text-decoration:none;">Read Report 📄</a>
-            <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill accent" onclick="event.stopPropagation()" style="text-decoration:none; color:var(--bg);">View Code (Colab) 💻</a>
+            <a href="https://colab.research.google.com/drive/1b3f2YOrCi3lX74GLFepll66eMJRLrX2z?usp=sharing" target="_blank" class="pill accent" onclick="event.stopPropagation()" style="text-decoration:none;">View Code (Colab) 💻</a>
           </div>
         </div>
 
@@ -748,185 +560,6 @@
       <p>&copy; 2026 Samuel Mankoff. Built with HTML/CSS.</p>
     </div>
   </footer>
-<!-- 
-<div id="m-teleop" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>VR Teleoperation for LfD</h2>
-      <div class="star-grid">
-        <div class="star-item">
-          <h4>Situation</h4>
-          <p>Modern imitation learning policies require massive amounts of high-quality human demonstration data, but collecting this data on hardware is expensive and unintuitive.</p>
-        </div>
-        <div class="star-item">
-          <h4>Task</h4>
-          <p>Build a low-cost, low-latency teleoperation interface bridging a consumer VR headset (Meta Quest 3) and a 7-DoF robot arm (UR7e).</p>
-        </div>
-        <div class="star-item">
-          <h4>Action</h4>
-          <p>I architected a ROS 2 pipeline using Zenoh for wireless communication. I implemented a "Logical Home" mapping algorithm to translate the unconstrained VR controller space into safe robot joint configurations, avoiding singularities.</p>
-        </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>Achieved sub-100ms end-to-end latency. The system successfully recorded and replayed complex sorting tasks, enabling the collection of diverse datasets for training.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="m-unitree" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>Seismic Stability (Unitree Go1)</h2>
-      <div class="star-grid">
-        <div class="star-item">
-          <h4>Situation</h4>
-          <p>Legged robots often fail when subjected to sudden, high-velocity ground displacements (simulated earthquakes) which standard position-control cannot handle.</p>
-        </div>
-        <div class="star-item">
-          <h4>Task</h4>
-          <p>Develop a Reinforcement Learning policy that enables a Unitree Go1 quadruped to maintain stability during extreme ground surges.</p>
-        </div>
-        <div class="star-item">
-          <h4>Action</h4>
-          <p>Using the mjlab framework in MuJoCo, I trained a policy using PPO. I designed a custom reward function that penalized base-height deviation while rewarding foot contact time to encourage stability.</p>
-        </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>The policy successfully recovered from ground velocities 3x higher than the baseline controller could handle, demonstrating robust sim-to-sim transfer.</p>
-        </div>
-        <div style="margin-top:20px;">
-           <a href="[PASTE_SLIDES_LINK]" target="_blank" class="pill brand">View Slides ↗</a>
-         </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="m-mpc" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>Nonlinear MPC for Drones</h2>
-      <div class="star-grid">
-        <div class="star-item">
-          <h4>Situation</h4>
-          <p>Landing a drone on a moving delivery truck requires handling tight constraints and non-linear dynamics that PID controllers cannot manage.</p>
-        </div>
-        <div class="star-item">
-          <h4>Task</h4>
-          <p>Design a controller capable of autonomous precision docking on a target moving at variable speeds.</p>
-        </div>
-        <div class="star-item">
-          <h4>Action</h4>
-          <p>I formulated a Constrained Finite Time Optimal Control problem using Pyomo and the IPOPT solver. I benchmarked a Nonlinear MPC against a Linear MPC to handle high pitch angles.</p>
-        </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>The NMPC achieved a successful landing with near-zero relative velocity, whereas the Linear MPC failed due to linearization errors at high angles of attack.</p>
-        </div>
-        <div style="margin-top:20px;">
-           <a href="files/MPC_Report.pdf" target="_blank" class="pill brand">Read Full Report 📄</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <div id="m-cassie" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>Cassie Robot Stabilization</h2>
-      <div class="star-grid">
-        <div class="star-item">
-          <h4>Situation</h4>
-          <p>Bipedal robots like Cassie are inherently unstable and require high-frequency control loops to remain upright.</p>
-        </div>
-        <div class="star-item">
-          <h4>Task</h4>
-          <p>Implement a feedback controller to stabilize the robot's standing and walking gait in simulation.</p>
-        </div>
-        <div class="star-item">
-          <h4>Action</h4>
-          <p>I developed a state-space controller in MATLAB, deriving the equations of motion and implementing a LQR regulator to manage the center of mass.</p>
-        </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>Successfully stabilized the robot in simulation, allowing it to reject external disturbances and maintain balance.</p>
-        </div>
-        <div style="margin-top:20px;">
-           <a href="files/cassie_project.zip" download class="pill brand">Download MATLAB Code ⬇</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="m-cfd" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>CFD vs Wind Tunnel Validation</h2>
-      <div class="star-grid">
-        <div class="star-item">
-          <h4>Situation</h4>
-          <p>Numerical CFD models are cheaper than wind tunnels but require rigorous validation to be trusted for aerodynamic design.</p>
-        </div>
-        <div class="star-item">
-          <h4>Task</h4>
-          <p>Determine the error margin of Ansys K-Omega SST turbulence models compared to real-world data.</p>
-        </div>
-        <div class="star-item">
-          <h4>Action</h4>
-          <p>I conducted physical wind tunnel tests using strain gauges to measure drag/downforce. I then recreated the exact setup in Ansys Fluent and ran simulations at matching Reynolds numbers.</p>
-        </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>Found that while Drag values were within 5% of physical data, Downforce calculations deviated by >10%, highlighting the limitations of the K-Omega model for flow separation.</p>
-        </div>
-        <div style="margin-top:20px;">
-           <a href="files/CFD_Slides.pdf" target="_blank" class="pill brand">View Analysis Slides ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="m-vumat" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeModal(event)">×</button>
-      <h2>Constitutive Modeling (VUMAT)</h2>
-      <div class="star-grid">
-        <div class="star-item">
-          <h4>Situation</h4>
-          <p>Standard material libraries in Abaqus often fail to capture the thermodynamic coupling during high-speed impact events.</p>
-        </div>
-        <div class="star-item">
-          <h4>Task</h4>
-          <p>Implement a custom material law that accounts for finite-strain thermoelasticity.</p>
-        </div>
-        <div class="star-item">
-          <h4>Action</h4>
-          <p>I derived the governing equations from continuum mechanics principles and implemented them in a Fortran VUMAT subroutine. I debugged the integration algorithm to ensure numerical stability.</p>
-        </div>
-        <div class="star-item">
-          <h4>Result</h4>
-          <p>The custom subroutine accurately predicted temperature rise due to rapid deformation, validated against theoretical benchmarks.</p>
-        </div>
-        <div style="margin-top:20px;">
-           <a href="files/VUMAT_Report.pdf" target="_blank" class="pill brand">Read Report 📄</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-      document.body.style.overflow = 'hidden'; // Stop background scrolling
-    }
-    
-    function closeModal(e) {
-      if (e.target.classList.contains('modal-overlay') || e.target.classList.contains('close-btn')) {
-        document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
-        document.body.style.overflow = 'auto'; // Restore scrolling
-      }
-    }
-  </script> -->
 
   <div id="m-teleop" class="modal-overlay" onclick="closeModal(event)">
     <div class="modal-content">
@@ -1121,7 +754,7 @@
         <img src="images/allegro_isaac.jpg" alt="Training the in-hand cube reorientation policy in Isaac Sim" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
         <video src="images/allegro_hw.mp4" poster="images/allegro_hw.jpg" autoplay muted loop playsinline style="width:100%; border-radius:8px;"></video>
       </div>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Left: training the cube reorientation policy in Isaac Sim. Right: the same policy running on the physical Allegro hand.</p>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Training the cube reorientation policy in Isaac Sim, then the same policy running on the physical Allegro hand.</p>
       <img src="images/allegro_grasp.gif" alt="Multi-finger grasp in MuJoCo" style="width:100%; border-radius:8px; margin-bottom:4px;">
       <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Multi-finger grasp synthesis and IK on an Allegro hand in MuJoCo.</p>
 
